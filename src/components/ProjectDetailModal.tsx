@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { MergeNotice } from './MergeNotice';
 import { Project, Language } from '../types';
 import { ProjectLogo } from './ProjectLogo';
 import { VisitorCounter } from './VisitorCounter';
@@ -59,6 +60,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
           <X className="h-4 w-4 sm:h-5 sm:w-5" />
         </button>
 
+        <MergeNotice project={project} language={language} />
         {/* Header Tags & Title */}
         <div className="space-y-2.5 sm:space-y-3 ltr:pr-10 rtl:pl-10 sm:ltr:pr-12 sm:rtl:pl-12">
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
@@ -87,7 +89,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 rel="noreferrer"
                 className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-[#D4AF37] px-3 py-2 text-xs font-mono uppercase tracking-widest text-[#1A1A1A] dark:text-[#F4F2ED] hover:bg-[#D4AF37] hover:text-[#1A1A1A] transition-colors"
               >
-                <span>{isAr ? 'زيارة المشروع' : 'Visit project'}</span>
+                <span>{project.mergedInto ? (isAr ? 'النسخة السابقة' : 'Previous version') : (isAr ? 'زيارة المشروع' : 'Visit project')}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             )}

@@ -11,6 +11,7 @@ import { ThemeWaveOverlay } from './components/ThemeWaveOverlay';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { VisitorCounter } from './components/VisitorCounter';
 import { toAbsoluteUrl, updateSeoMetadata } from './lib/seo';
+import { isShowcaseReady, isActiveShowcaseProject } from './lib/projectVisibility';
 import { ArrowUpRight, Feather, Filter, ChevronDown } from 'lucide-react';
 
 type RouteState = Readonly<{
@@ -188,13 +189,8 @@ export default function App() {
   // Public showcase entries need both a real cover image and a live destination.
   // In-progress projects are not part of the public portfolio until their
   // presentation is ready.
-  const hasShowcaseImage = (project: Project) => Boolean(
-    project.imageSrc && !project.imageSrc.startsWith('data:image/svg+xml'),
-  );
-  const isShowcaseReady = (project: Project) => Boolean(
-    project.isPublished && project.liveUrl && hasShowcaseImage(project),
-  );
-  const publishedProjects = projects.filter(isShowcaseReady);
+  const publishedProjects = projects.filter(isActiveShowcaseProject);
+  const mergedProjects = (projects as Project[]).filter(project => isShowcaseReady(project) && project.mergedInto);
   const projectRouteProject = projectSlug
     ? projects.find((project) => project.slug === projectSlug && isShowcaseReady(project))
     : null;
@@ -496,6 +492,31 @@ export default function App() {
                   ))}
                 </div>
               </section>
+
+              {mergedProjects.length > 0 && (
+                <details className="border-t border-[#1A1A1A]/15 dark:border-white/15 py-8">
+                  <summary className="cursor-pointer text-xl font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-current">
+                    {isAr ? 'مشاريع تم دمجها' : 'Merged projects'} ({mergedProjects.length})
+                  </summary>
+                  <div className="mt-6 grid gap-6 md:grid-cols-2">
+                    {mergedProjects.map(project => {
+                      const destination = projects.find(item => item.slug === project.mergedInto?.projectSlug);
+                      return (
+                        <article key={project.id} className="border border-[#1A1A1A]/20 dark:border-white/20 p-5 space-y-3">
+                          <h3 className="text-lg font-bold">{project.title[language]}</h3>
+                          <p>{project.description[language]}</p>
+                          {destination && <p>{isAr ? 'تم دمجه داخل: ' : 'Merged into: '}{destination.title[language]}</p>}
+                          <div className="flex flex-wrap gap-4 underline">
+                            {destination?.liveUrl && <a href={destination.liveUrl}>{isAr ? 'افتح المشروع الموحد' : 'Open unified project'}</a>}
+                            <a href={localizedPath(language, project.slug)} onClick={event => { event.preventDefault(); openProjectDetails(project); }}>{isAr ? 'تفاصيل المشروع الأصلي' : 'Original project details'}</a>
+                            {project.liveUrl && <a href={project.liveUrl}>{isAr ? 'النسخة السابقة' : 'Previous version'}</a>}
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </details>
+              )}
 
               {/* Luxury Editorial Footer */}
               <footer className="border-t border-[#1A1A1A]/15 dark:border-white/15 pt-12 pb-16 text-center text-xs text-[#6C6863] dark:text-[#A39E98] space-y-3 font-sans-luxury">

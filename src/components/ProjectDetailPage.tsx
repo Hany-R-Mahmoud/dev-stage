@@ -3,6 +3,7 @@ import type { Language, Project } from '../types';
 import { ProjectLogo } from './ProjectLogo';
 import { VisitorCounter } from './VisitorCounter';
 import { ArrowLeft } from 'lucide-react';
+import { MergeNotice } from './MergeNotice';
 
 interface ProjectDetailPageProps {
   project: Project;
@@ -43,6 +44,7 @@ export function ProjectDetailPage({ project, language, onBack }: ProjectDetailPa
       </button>
 
       <article className="mt-5 space-y-8 px-4 md:mt-8 md:px-0">
+        <MergeNotice project={project} language={language} />
         <header className="space-y-4 border-b border-[#1A1A1A]/15 dark:border-white/15 pb-8">
           <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#D4AF37]">{project.meta[language]}</p>
           <div className="flex items-center gap-4">
@@ -60,7 +62,7 @@ export function ProjectDetailPage({ project, language, onBack }: ProjectDetailPa
               rel="noreferrer"
               className="inline-flex items-center border border-[#D4AF37] px-4 py-2 text-xs font-mono uppercase tracking-widest text-[#1A1A1A] dark:text-[#F4F2ED] hover:bg-[#D4AF37] hover:text-[#1A1A1A] transition-colors"
             >
-              {isAr ? 'زيارة المشروع' : 'Visit project'} ↗
+              {project.mergedInto ? (isAr ? 'النسخة السابقة' : 'Previous version') : (isAr ? 'زيارة المشروع' : 'Visit project')} ↗
             </a>
           )}
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-mono uppercase tracking-widest text-[#6C6863] dark:text-[#A39E98]">

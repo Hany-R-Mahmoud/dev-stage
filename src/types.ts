@@ -30,6 +30,7 @@ export interface Project {
   role: BilingualText;
   year: string;
   liveUrl?: string;
+  mergedInto?: { projectSlug: string };
   logoSrc?: string;
   imageSrc: string;
   galleryImages: string[];
