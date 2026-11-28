@@ -731,5 +731,17 @@
   "elly-bena": {
     "primaryCategoryId": "life",
     "portfolioVisibility": "listed"
+  },
+  "mukhtabar": {
+    "primaryCategoryId": "creative",
+    "portfolioVisibility": "listed"
+  },
+  "hirafi": {
+    "primaryCategoryId": "business",
+    "portfolioVisibility": "listed"
+  },
+  "hudoor": {
+    "primaryCategoryId": "productivity",
+    "portfolioVisibility": "listed"
   }
 }

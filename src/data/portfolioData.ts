@@ -12711,5 +12711,137 @@ export const PORTFOLIO_PROJECTS = [
     },
     "primaryCategoryId": "life",
     "portfolioVisibility": "listed"
+  },
+  {
+    "id": "apexyard-mukhtabar",
+    "slug": "mukhtabar",
+    "title": {
+      "en": "Mukhtabar",
+      "ar": "مختبر"
+    },
+    "description": {
+      "en": "Plan ad tests, compare results, and record a clear verdict.",
+      "ar": "خطط لاختبارات الإعلانات وقارن النتائج وسجل القرار."
+    },
+    "meta": {
+      "en": "TanStack Start • React • TypeScript",
+      "ar": "TanStack Start • React • TypeScript"
+    },
+    "category": "Web",
+    "client": {
+      "en": "Independent",
+      "ar": "مستقل"
+    },
+    "role": {
+      "en": "Founder & Builder",
+      "ar": "المؤسس والمطور"
+    },
+    "year": "2026",
+    "liveUrl": "https://mukhttabar.vercel.app/",
+    "imageSrc": "/projects/mukhtabar/cover.webp",
+    "galleryImages": [],
+    "contentMDX": {
+      "en": "# Mukhtabar\n\nPlan ad tests, compare results, and record a clear verdict.",
+      "ar": "# مختبر\n\nخطط لاختبارات الإعلانات وقارن النتائج وسجل القرار."
+    },
+    "isPublished": true,
+    "featured": false,
+    "tags": [
+      "TanStack Start",
+      "React",
+      "TypeScript"
+    ],
+    "status": "showcase",
+    "stage": "published",
+    "primaryCategoryId": "creative",
+    "portfolioVisibility": "listed"
+  },
+  {
+    "id": "apexyard-hirafi",
+    "slug": "hirafi",
+    "title": {
+      "en": "Hirafi",
+      "ar": "حرفي"
+    },
+    "description": {
+      "en": "Manage jobs, quotes, invoices, and customer reviews for your trade business.",
+      "ar": "نظم الشغل وعروض الأسعار والفواتير وتقييمات العملاء."
+    },
+    "meta": {
+      "en": "TanStack Start • React • TypeScript",
+      "ar": "TanStack Start • React • TypeScript"
+    },
+    "category": "Web",
+    "client": {
+      "en": "Independent",
+      "ar": "مستقل"
+    },
+    "role": {
+      "en": "Founder & Builder",
+      "ar": "المؤسس والمطور"
+    },
+    "year": "2026",
+    "liveUrl": "https://7iraffy.vercel.app/",
+    "imageSrc": "/projects/hirafi/cover.webp",
+    "galleryImages": [],
+    "contentMDX": {
+      "en": "# Hirafi\n\nManage jobs, quotes, invoices, and customer reviews for your trade business.",
+      "ar": "# حرفي\n\nنظم الشغل وعروض الأسعار والفواتير وتقييمات العملاء."
+    },
+    "isPublished": true,
+    "featured": false,
+    "tags": [
+      "TanStack Start",
+      "React",
+      "TypeScript"
+    ],
+    "status": "showcase",
+    "stage": "published",
+    "primaryCategoryId": "business",
+    "portfolioVisibility": "listed"
+  },
+  {
+    "id": "apexyard-hudoor",
+    "slug": "hudoor",
+    "title": {
+      "en": "Hudoor",
+      "ar": "حضور"
+    },
+    "description": {
+      "en": "Follow a 12-week attention training programme with reading, listening, and feed exercises.",
+      "ar": "تابع برنامجًا لتدريب الانتباه لمدة اثني عشر أسبوعًا بجلسات قراءة واستماع وتمارين لتنظيم تصفح المحتوى."
+    },
+    "meta": {
+      "en": "TanStack Start • React • TypeScript",
+      "ar": "TanStack Start • React • TypeScript"
+    },
+    "category": "Web",
+    "client": {
+      "en": "Independent",
+      "ar": "مستقل"
+    },
+    "role": {
+      "en": "Founder & Builder",
+      "ar": "المؤسس والمطور"
+    },
+    "year": "2026",
+    "liveUrl": "https://7udoor.vercel.app/",
+    "imageSrc": "/projects/hudoor/cover.webp",
+    "galleryImages": [],
+    "contentMDX": {
+      "en": "# Hudoor\n\nFollow a 12-week attention training programme with reading, listening, and feed exercises.",
+      "ar": "# حضور\n\nتابع برنامجًا لتدريب الانتباه لمدة اثني عشر أسبوعًا بجلسات قراءة واستماع وتمارين لتنظيم تصفح المحتوى."
+    },
+    "isPublished": true,
+    "featured": false,
+    "tags": [
+      "TanStack Start",
+      "React",
+      "TypeScript"
+    ],
+    "status": "showcase",
+    "stage": "published",
+    "primaryCategoryId": "productivity",
+    "portfolioVisibility": "listed"
   }
 ] satisfies Project[];
