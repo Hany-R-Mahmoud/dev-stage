@@ -744,6 +744,14 @@
     "primaryCategoryId": "productivity",
     "portfolioVisibility": "listed"
   },
+  "barah": {
+    "primaryCategoryId": "health",
+    "portfolioVisibility": "listed"
+  },
+  "nafas-taweel": {
+    "primaryCategoryId": "health",
+    "portfolioVisibility": "listed"
+  },
   "devopsatlas": {
     "primaryCategoryId": "games",
     "portfolioVisibility": "listed",
