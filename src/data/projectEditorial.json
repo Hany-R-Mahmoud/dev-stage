@@ -743,5 +743,13 @@
   "hudoor": {
     "primaryCategoryId": "productivity",
     "portfolioVisibility": "listed"
+  },
+  "barah": {
+    "primaryCategoryId": "health",
+    "portfolioVisibility": "listed"
+  },
+  "nafas-taweel": {
+    "primaryCategoryId": "health",
+    "portfolioVisibility": "listed"
   }
 }

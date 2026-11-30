@@ -8662,5 +8662,89 @@
     ],
     "status": "showcase",
     "stage": "published"
+  },
+  {
+    "id": "apexyard-barah",
+    "slug": "barah",
+    "title": {
+      "en": "Barah",
+      "ar": "براح"
+    },
+    "description": {
+      "en": "An offline toolkit for stress and low mood, with mood check-ins, journaling, breathing, and grounding exercises.",
+      "ar": "أدوات للاستخدام من غير إنترنت للتعامل مع الضغط والمزاج المنخفض، فيها تسجيل للمزاج ويوميات وتمارين تنفّس وتأريض."
+    },
+    "meta": {
+      "en": "TanStack Start • React • TypeScript",
+      "ar": "TanStack Start • React • TypeScript"
+    },
+    "category": "Web",
+    "client": {
+      "en": "Independent",
+      "ar": "مستقل"
+    },
+    "role": {
+      "en": "Founder & Builder",
+      "ar": "المؤسس والمطور"
+    },
+    "year": "2026",
+    "liveUrl": "https://barah-three.vercel.app/",
+    "imageSrc": "https://barah-three.vercel.app/art/og-image.webp",
+    "galleryImages": [],
+    "contentMDX": {
+      "en": "# Barah\n\nAn offline toolkit for stress and low mood, with mood check-ins, journaling, breathing, and grounding exercises.",
+      "ar": "# براح\n\nأدوات للاستخدام من غير إنترنت للتعامل مع الضغط والمزاج المنخفض، فيها تسجيل للمزاج ويوميات وتمارين تنفّس وتأريض."
+    },
+    "isPublished": true,
+    "featured": false,
+    "tags": [
+      "TanStack Start",
+      "React",
+      "TypeScript"
+    ],
+    "status": "showcase",
+    "stage": "published"
+  },
+  {
+    "id": "apexyard-nafas-taweel",
+    "slug": "nafas-taweel",
+    "title": {
+      "en": "Nafas Taweel",
+      "ar": "نفس طويل"
+    },
+    "description": {
+      "en": "An offline toolkit for quitting smoking, with a quit plan, progress tracking, and tools for cravings.",
+      "ar": "أدوات للاستخدام من غير إنترنت للإقلاع عن التدخين، فيها خطة للإقلاع ومتابعة للتقدم وتمارين للتعامل مع الرغبة في التدخين."
+    },
+    "meta": {
+      "en": "TanStack Start • React • TypeScript",
+      "ar": "TanStack Start • React • TypeScript"
+    },
+    "category": "Web",
+    "client": {
+      "en": "Independent",
+      "ar": "مستقل"
+    },
+    "role": {
+      "en": "Founder & Builder",
+      "ar": "المؤسس والمطور"
+    },
+    "year": "2026",
+    "liveUrl": "https://nafas-taweel.vercel.app/",
+    "imageSrc": "https://nafas-taweel.vercel.app/art/og-image.webp",
+    "galleryImages": [],
+    "contentMDX": {
+      "en": "# Nafas Taweel\n\nAn offline toolkit for quitting smoking, with a quit plan, progress tracking, and tools for cravings.",
+      "ar": "# نفس طويل\n\nأدوات للاستخدام من غير إنترنت للإقلاع عن التدخين، فيها خطة للإقلاع ومتابعة للتقدم وتمارين للتعامل مع الرغبة في التدخين."
+    },
+    "isPublished": true,
+    "featured": false,
+    "tags": [
+      "TanStack Start",
+      "React",
+      "TypeScript"
+    ],
+    "status": "showcase",
+    "stage": "published"
   }
 ]
