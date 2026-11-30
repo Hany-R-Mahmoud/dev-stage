@@ -10,8 +10,16 @@ const curated = JSON.parse(readFileSync(new URL('../src/data/vercel-projects.jso
 const donors = ['repo-health', 'audit-tool', 'arabic-auditor', 'build-brief'];
 const find = (items, slug) => items.find(project => project.slug === slug);
 
-for (const projects of [curated, PORTFOLIO_PROJECTS]) {
+const dev2ops = find(PORTFOLIO_PROJECTS, 'dev2ops');
+assert.ok(dev2ops, 'Dev2Ops is supplied by the generated registry');
+for (const projects of [[...curated, dev2ops], PORTFOLIO_PROJECTS]) {
   const {active, merged, routable, groups} = getShowcaseCollections(projects);
+  assert.deepEqual(groups.find(group => group.destination.slug === 'dev2ops')?.donors
+    .map(project => project.slug).sort(), ['devopsatlas', 'learn-by-fixing']);
+  for (const slug of ['devopsatlas', 'learn-by-fixing']) {
+    assert.ok(!find(active, slug));
+    assert.ok(find(routable, slug));
+  }
   assert.deepEqual(
     merged.filter(project => project.mergedInto.projectSlug === 'dev-hq').map(project => project.slug).sort(),
     [...donors].sort(),
