@@ -10,8 +10,8 @@ const dir=getProjectDirectory(all);
 assert.equal(new Set(all.map(p=>p.slug)).size,all.length,'unique generated slugs');
 assert.equal(new Set(all.map(p=>p.id)).size,all.length,'unique generated IDs');
 assert.equal(dir.active.length,165,'active projects including Mukhtabar, Hirafi, and Hudoor');
-assert.equal(dir.merged.length,11,'eleven listed donors');
-assert.equal(dir.active.length+dir.merged.length,176,'unique public works');
+assert.equal(dir.merged.length,13,'thirteen listed donors');
+assert.equal(dir.active.length+dir.merged.length,178,'unique public works');
 for (const slug of ['mahfazti', 'nour-cancer-fellow']) {
   assert.ok(dir.removed.some(project => project.slug === slug));
 }

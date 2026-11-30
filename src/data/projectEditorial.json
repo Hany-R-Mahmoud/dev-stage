@@ -743,5 +743,23 @@
   "hudoor": {
     "primaryCategoryId": "productivity",
     "portfolioVisibility": "listed"
+  },
+  "devopsatlas": {
+    "primaryCategoryId": "games",
+    "portfolioVisibility": "listed",
+    "mergedInto": {
+      "projectSlug": "dev2ops",
+      "mergedAt": "2026-11-30",
+      "toolUrl": "https://dev2ops.vercel.app/workbench"
+    }
+  },
+  "learn-by-fixing": {
+    "primaryCategoryId": "games",
+    "portfolioVisibility": "listed",
+    "mergedInto": {
+      "projectSlug": "dev2ops",
+      "mergedAt": "2026-11-30",
+      "toolUrl": "https://dev2ops.vercel.app/workbench"
+    }
   }
 }
