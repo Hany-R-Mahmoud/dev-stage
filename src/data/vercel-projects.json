@@ -1,5 +1,53 @@
 [
   {
+    "id": "apexyard-badel-el-harf",
+    "slug": "badel-el-harf",
+    "title": {
+      "en": "Badel el-Harf",
+      "ar": "بدّل الحرف"
+    },
+    "description": {
+      "en": "An Arabic word game where each move changes one letter. Play against the computer, pass the phone to a friend, or try the daily puzzle.",
+      "ar": "لعبة كلمات عربية بتغيّر فيها حرف واحد في كل نقلة. العب ضد الكمبيوتر، أو مع صاحبك على نفس الجهاز، أو جرّب تحدي اليوم."
+    },
+    "meta": {
+      "en": "TanStack Start • React • TypeScript",
+      "ar": "TanStack Start • React • TypeScript"
+    },
+    "category": "Web",
+    "primaryCategoryId": "games",
+    "portfolioVisibility": "listed",
+    "client": {
+      "en": "Independent",
+      "ar": "مستقل"
+    },
+    "role": {
+      "en": "Founder & Builder",
+      "ar": "المؤسس والمطور"
+    },
+    "year": "2026",
+    "liveUrl": "https://badel-el-harf.vercel.app/",
+    "imageSrc": "/projects/badel-el-harf/cover.webp",
+    "galleryImages": [],
+    "contentMDX": {
+      "en": "# Badel el-Harf\n\nChange one letter to make a new Arabic word. Play solo, pass the phone, or solve the daily puzzle.",
+      "ar": "# بدّل الحرف\n\nغيّر حرف واحد علشان تكوّن كلمة عربية جديدة. العب ضد الكمبيوتر أو مع صاحبك أو جرّب تحدي اليوم."
+    },
+    "isPublished": true,
+    "featured": false,
+    "tags": [
+      "TanStack Start",
+      "React",
+      "TypeScript",
+      "Games"
+    ],
+    "status": "showcase",
+    "stage": "published",
+    "features": [],
+    "issues": [],
+    "suggestions": []
+  },
+  {
     "id": "apexyard-dev-hq",
     "slug": "dev-hq",
     "title": {

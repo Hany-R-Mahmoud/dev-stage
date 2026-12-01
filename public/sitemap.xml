@@ -3,6 +3,8 @@
   <url><loc>https://dev2stage.vercel.app/</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/badel-el-harf</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/badel-el-harf</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/emojie-crack</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/emojie-crack</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/map-crack</loc></url>
@@ -327,6 +329,16 @@
   <url><loc>https://dev2stage.vercel.app/ar/projects/kashf</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/elly-bena</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/elly-bena</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/mukhtabar</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/mukhtabar</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/hirafi</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/hirafi</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/hudoor</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/hudoor</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/barah</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/barah</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/nafas-taweel</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/nafas-taweel</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/mi3ad</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/mi3ad</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/audit-tool</loc></url>

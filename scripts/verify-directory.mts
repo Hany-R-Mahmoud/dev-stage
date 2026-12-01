@@ -9,9 +9,10 @@ const all=PORTFOLIO_PROJECTS;
 const dir=getProjectDirectory(all);
 assert.equal(new Set(all.map(p=>p.slug)).size,all.length,'unique generated slugs');
 assert.equal(new Set(all.map(p=>p.id)).size,all.length,'unique generated IDs');
-assert.equal(dir.active.length,167,'active projects including Barah and Nafas Taweel');
+assert.equal(dir.active.length,168,'active projects including Badel el-Harf');
 assert.equal(dir.merged.length,11,'eleven listed donors');
-assert.equal(dir.active.length+dir.merged.length,178,'unique public works');
+assert.equal(dir.active.length+dir.merged.length,179,'unique public works');
+assert.ok(dir.categoryGroups.some(g=>g.category.id==='games'&&g.projects.some(p=>p.slug==='badel-el-harf')));
 for (const slug of ['mahfazti', 'nour-cancer-fellow']) {
   assert.ok(dir.removed.some(project => project.slug === slug));
 }
