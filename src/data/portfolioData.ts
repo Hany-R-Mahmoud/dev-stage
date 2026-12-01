@@ -4904,6 +4904,10 @@ export const PORTFOLIO_PROJECTS = [
   {
     "id": "apexyard-minasat-nashr",
     "slug": "minasat-nashr",
+    "mergedInto": {
+      "projectSlug": "growth-kit",
+      "mergedAt": "2026-12-01"
+    },
     "title": {
       "en": "Minasat",
       "ar": "منصات"
@@ -7207,6 +7211,10 @@ export const PORTFOLIO_PROJECTS = [
   {
     "id": "apexyard-speedscholar",
     "slug": "speedscholar",
+    "mergedInto": {
+      "projectSlug": "brainleague",
+      "mergedAt": "2026-12-01"
+    },
     "title": {
       "en": "SpeedScholar",
       "ar": "سباق العقول"
@@ -7339,6 +7347,10 @@ export const PORTFOLIO_PROJECTS = [
   {
     "id": "apexyard-bombparty",
     "slug": "bombparty",
+    "mergedInto": {
+      "projectSlug": "sahra",
+      "mergedAt": "2026-12-01"
+    },
     "title": {
       "en": "BombParty",
       "ar": "الولعة"
@@ -8984,6 +8996,10 @@ export const PORTFOLIO_PROJECTS = [
   {
     "id": "apexyard-bayty",
     "slug": "bayty",
+    "mergedInto": {
+      "projectSlug": "baytna",
+      "mergedAt": "2026-12-01"
+    },
     "title": {
       "en": "Bayti",
       "ar": "بيتي"
@@ -9992,6 +10008,10 @@ export const PORTFOLIO_PROJECTS = [
   {
     "id": "apexyard-eldakheel",
     "slug": "eldakheel",
+    "mergedInto": {
+      "projectSlug": "sahra",
+      "mergedAt": "2026-12-01"
+    },
     "title": {
       "en": "Eldakheel",
       "ar": "الدخيل"

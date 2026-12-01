@@ -188,13 +188,15 @@
     "primaryCategoryId": "games"
   },
   "speedscholar": {
-    "primaryCategoryId": "games"
+    "primaryCategoryId": "games",
+    "mergedInto": { "projectSlug": "brainleague", "mergedAt": "2026-12-01" }
   },
   "landgrap": {
     "primaryCategoryId": "games"
   },
   "bombparty": {
-    "primaryCategoryId": "games"
+    "primaryCategoryId": "games",
+    "mergedInto": { "projectSlug": "sahra", "mergedAt": "2026-12-01" }
   },
   "storychain": {
     "primaryCategoryId": "games"
@@ -331,7 +333,8 @@
     "primaryCategoryId": "creative"
   },
   "minasat-nashr": {
-    "primaryCategoryId": "creative"
+    "primaryCategoryId": "creative",
+    "mergedInto": { "projectSlug": "growth-kit", "mergedAt": "2026-12-01" }
   },
   "ateleet-10": {
     "primaryCategoryId": "creative",
@@ -483,7 +486,8 @@
   },
   "bayty": {
     "primaryCategoryId": "life",
-    "portfolioVisibility": "listed"
+    "portfolioVisibility": "listed",
+    "mergedInto": { "projectSlug": "baytna", "mergedAt": "2026-12-01" }
   },
   "tech-hub": {
     "primaryCategoryId": "learning",
@@ -551,7 +555,8 @@
   },
   "eldakheel": {
     "primaryCategoryId": "games",
-    "portfolioVisibility": "listed"
+    "portfolioVisibility": "listed",
+    "mergedInto": { "projectSlug": "sahra", "mergedAt": "2026-12-01" }
   },
   "tahfeez": {
     "primaryCategoryId": "games",
