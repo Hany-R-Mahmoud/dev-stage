@@ -12979,5 +12979,97 @@ export const PORTFOLIO_PROJECTS = [
     "stage": "published",
     "primaryCategoryId": "health",
     "portfolioVisibility": "listed"
+  },
+  {
+    "id": "apexyard-devopsatlas",
+    "slug": "devopsatlas",
+    "title": {
+      "en": "DevOpsAtlas",
+      "ar": "أطلس عمليات التطوير"
+    },
+    "description": {
+      "en": "Repository review and deployment checks now live in the Dev2Ops workbench.",
+      "ar": "تتوفر مراجعة المستودعات وفحوص النشر الآن في مساحة عمل ديف تو أوبس."
+    },
+    "meta": {
+      "en": "DevOps learning",
+      "ar": "تدريب على عمليات التطوير"
+    },
+    "category": "Web",
+    "client": {
+      "en": "Independent",
+      "ar": "مستقل"
+    },
+    "role": {
+      "en": "Founder & Builder",
+      "ar": "المؤسس والمطور"
+    },
+    "year": "2026",
+    "imageSrc": "/projects/dev2ops/cover.jpg",
+    "galleryImages": [],
+    "contentMDX": {
+      "en": "# DevOpsAtlas\n\nRepository review and deployment checks now live in the Dev2Ops workbench.",
+      "ar": "# أطلس عمليات التطوير\n\nتتوفر مراجعة المستودعات وفحوص النشر الآن في مساحة عمل ديف تو أوبس."
+    },
+    "isPublished": true,
+    "featured": false,
+    "tags": [
+      "DevOps"
+    ],
+    "status": "showcase",
+    "stage": "published",
+    "primaryCategoryId": "games",
+    "portfolioVisibility": "listed",
+    "mergedInto": {
+      "projectSlug": "dev2ops",
+      "mergedAt": "2026-11-30",
+      "toolUrl": "https://dev2ops.vercel.app/workbench"
+    }
+  },
+  {
+    "id": "apexyard-learn-by-fixing",
+    "slug": "learn-by-fixing",
+    "title": {
+      "en": "LearnByFixing",
+      "ar": "تعلّم بالإصلاح"
+    },
+    "description": {
+      "en": "Guided troubleshooting and transfer practice now live in the Dev2Ops workbench.",
+      "ar": "يتوفر التدريب على تشخيص الأعطال وتطبيق المهارة في حالات جديدة الآن في مساحة عمل ديف تو أوبس."
+    },
+    "meta": {
+      "en": "DevOps learning",
+      "ar": "تدريب على عمليات التطوير"
+    },
+    "category": "Web",
+    "client": {
+      "en": "Independent",
+      "ar": "مستقل"
+    },
+    "role": {
+      "en": "Founder & Builder",
+      "ar": "المؤسس والمطور"
+    },
+    "year": "2026",
+    "imageSrc": "/projects/dev2ops/cover.jpg",
+    "galleryImages": [],
+    "contentMDX": {
+      "en": "# LearnByFixing\n\nGuided troubleshooting and transfer practice now live in the Dev2Ops workbench.",
+      "ar": "# تعلّم بالإصلاح\n\nيتوفر التدريب على تشخيص الأعطال وتطبيق المهارة في حالات جديدة الآن في مساحة عمل ديف تو أوبس."
+    },
+    "isPublished": true,
+    "featured": false,
+    "tags": [
+      "DevOps"
+    ],
+    "status": "showcase",
+    "stage": "published",
+    "primaryCategoryId": "games",
+    "portfolioVisibility": "listed",
+    "mergedInto": {
+      "projectSlug": "dev2ops",
+      "mergedAt": "2026-11-30",
+      "toolUrl": "https://dev2ops.vercel.app/workbench"
+    }
   }
 ] satisfies Project[];
