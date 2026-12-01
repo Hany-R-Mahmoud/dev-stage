@@ -1,4 +1,54 @@
 {
+  "badel-el-harf": {
+    "primaryCategoryId": "games",
+    "portfolioVisibility": "listed"
+  },
+  "dawr": {
+    "primaryCategoryId": "learning",
+    "portfolioVisibility": "unlisted"
+  },
+  "khatma": {
+    "primaryCategoryId": "learning",
+    "portfolioVisibility": "unlisted",
+    "mergedInto": {
+      "projectSlug": "dawr"
+    }
+  },
+  "makan-atlas": {
+    "primaryCategoryId": "life",
+    "portfolioVisibility": "unlisted",
+    "mergedInto": {
+      "projectSlug": "meshwary"
+    }
+  },
+  "egypt-in-a-story": {
+    "primaryCategoryId": "life",
+    "portfolioVisibility": "unlisted",
+    "mergedInto": {
+      "projectSlug": "meshwary"
+    }
+  },
+  "2learn": {
+    "primaryCategoryId": "learning",
+    "portfolioVisibility": "unlisted",
+    "mergedInto": {
+      "projectSlug": "mozakarti"
+    }
+  },
+  "quiz-builder": {
+    "primaryCategoryId": "learning",
+    "portfolioVisibility": "unlisted",
+    "mergedInto": {
+      "projectSlug": "mozakarti"
+    }
+  },
+  "competitive-arcade": {
+    "primaryCategoryId": "games",
+    "portfolioVisibility": "unlisted",
+    "mergedInto": {
+      "projectSlug": "yalla-nel3ab"
+    }
+  },
   "masar-ci": {
     "primaryCategoryId": "developer"
   },
@@ -176,12 +226,20 @@
     "primaryCategoryId": "learning"
   },
   "hafiz": {
+      "portfolioVisibility": "unlisted",
+      "mergedInto": {
+        "projectSlug": "dawr"
+      },
     "primaryCategoryId": "learning"
   },
   "lab-by-lab": {
     "primaryCategoryId": "learning"
   },
   "mozakarti": {
+      "progress": {
+        "en": "Quiz imports and linked review are in private review.",
+        "ar": "استيراد الأسئلة وربطها بالمراجعة في مراجعة خاصة."
+      },
     "primaryCategoryId": "learning"
   },
   "daqiqalearn": {
@@ -365,6 +423,10 @@
     "primaryCategoryId": "community"
   },
   "meshwary": {
+      "progress": {
+        "en": "Offline visits and story previews are in private review.",
+        "ar": "الزيارات من غير نت ومعاينة القصة في مراجعة خاصة."
+      },
     "primaryCategoryId": "community"
   },
   "social-ateleet": {
@@ -552,6 +614,10 @@
     "portfolioVisibility": "removed"
   },
   "yalla-nel3ab": {
+      "progress": {
+        "en": "Offline arcade night is in private review.",
+        "ar": "ليلة التحديات من غير نت في مراجعة خاصة."
+      },
     "primaryCategoryId": "games",
     "portfolioVisibility": "listed"
   },

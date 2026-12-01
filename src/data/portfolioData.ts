@@ -33,6 +33,325 @@ export const PORTFOLIO_PROFILE = {
 
 export const PORTFOLIO_PROJECTS = [
   {
+    "id": "apexyard-dawr",
+    "slug": "dawr",
+    "title": {
+      "en": "Dawr",
+      "ar": "دَوْر"
+    },
+    "description": {
+      "en": "Family reading and memorization with offline progress.",
+      "ar": "قراءة وحفظ للعيلة مع حفظ التقدم من غير نت."
+    },
+    "meta": {
+      "en": "",
+      "ar": ""
+    },
+    "category": "learning",
+    "client": {
+      "en": "",
+      "ar": ""
+    },
+    "role": {
+      "en": "",
+      "ar": ""
+    },
+    "year": "2026",
+    "imageSrc": "",
+    "galleryImages": [],
+    "contentMDX": {
+      "en": "Family reading and memorization with offline progress.",
+      "ar": "قراءة وحفظ للعيلة مع حفظ التقدم من غير نت."
+    },
+    "isPublished": false,
+    "featured": false,
+    "tags": [],
+    "status": "internal",
+    "stage": "not-published",
+    "source": {
+      "workspace": "workspace/ready-to-publish/halaqa-tasmie",
+      "last_reviewed": "2026-11-30"
+    },
+    "primaryCategoryId": "learning",
+    "portfolioVisibility": "unlisted"
+  },
+  {
+    "id": "apexyard-khatma",
+    "slug": "khatma",
+    "title": {
+      "en": "Khatma",
+      "ar": "ختمة"
+    },
+    "description": {
+      "en": "Khatma",
+      "ar": "ختمة"
+    },
+    "meta": {
+      "en": "",
+      "ar": ""
+    },
+    "category": "learning",
+    "client": {
+      "en": "",
+      "ar": ""
+    },
+    "role": {
+      "en": "",
+      "ar": ""
+    },
+    "year": "2026",
+    "imageSrc": "",
+    "galleryImages": [],
+    "contentMDX": {
+      "en": "Khatma",
+      "ar": "ختمة"
+    },
+    "isPublished": false,
+    "featured": false,
+    "tags": [],
+    "status": "internal",
+    "stage": "not-published",
+    "source": {
+      "workspace": "workspace/merged/01-khatma",
+      "last_reviewed": "2026-11-30"
+    },
+    "primaryCategoryId": "learning",
+    "portfolioVisibility": "unlisted",
+    "mergedInto": {
+      "projectSlug": "dawr"
+    }
+  },
+  {
+    "id": "apexyard-makan-atlas",
+    "slug": "makan-atlas",
+    "title": {
+      "en": "Makan Atlas",
+      "ar": "مكان أطلس"
+    },
+    "description": {
+      "en": "Makan Atlas",
+      "ar": "مكان أطلس"
+    },
+    "meta": {
+      "en": "",
+      "ar": ""
+    },
+    "category": "life",
+    "client": {
+      "en": "",
+      "ar": ""
+    },
+    "role": {
+      "en": "",
+      "ar": ""
+    },
+    "year": "2026",
+    "imageSrc": "",
+    "galleryImages": [],
+    "contentMDX": {
+      "en": "Makan Atlas",
+      "ar": "مكان أطلس"
+    },
+    "isPublished": false,
+    "featured": false,
+    "tags": [],
+    "status": "internal",
+    "stage": "not-published",
+    "source": {
+      "workspace": "workspace/merged/makan-atlas",
+      "last_reviewed": "2026-11-30"
+    },
+    "primaryCategoryId": "life",
+    "portfolioVisibility": "unlisted",
+    "mergedInto": {
+      "projectSlug": "meshwary"
+    }
+  },
+  {
+    "id": "apexyard-egypt-in-a-story",
+    "slug": "egypt-in-a-story",
+    "title": {
+      "en": "Egypt In A Story",
+      "ar": "حكاية مصر"
+    },
+    "description": {
+      "en": "Egypt In A Story",
+      "ar": "حكاية مصر"
+    },
+    "meta": {
+      "en": "",
+      "ar": ""
+    },
+    "category": "life",
+    "client": {
+      "en": "",
+      "ar": ""
+    },
+    "role": {
+      "en": "",
+      "ar": ""
+    },
+    "year": "2026",
+    "imageSrc": "",
+    "galleryImages": [],
+    "contentMDX": {
+      "en": "Egypt In A Story",
+      "ar": "حكاية مصر"
+    },
+    "isPublished": false,
+    "featured": false,
+    "tags": [],
+    "status": "internal",
+    "stage": "not-published",
+    "source": {
+      "workspace": "workspace/merged/egypt-in-a-story",
+      "last_reviewed": "2026-11-30"
+    },
+    "primaryCategoryId": "life",
+    "portfolioVisibility": "unlisted",
+    "mergedInto": {
+      "projectSlug": "meshwary"
+    }
+  },
+  {
+    "id": "apexyard-2learn",
+    "slug": "2learn",
+    "title": {
+      "en": "2learn",
+      "ar": "تو ليرن"
+    },
+    "description": {
+      "en": "2learn",
+      "ar": "تو ليرن"
+    },
+    "meta": {
+      "en": "",
+      "ar": ""
+    },
+    "category": "learning",
+    "client": {
+      "en": "",
+      "ar": ""
+    },
+    "role": {
+      "en": "",
+      "ar": ""
+    },
+    "year": "2026",
+    "imageSrc": "",
+    "galleryImages": [],
+    "contentMDX": {
+      "en": "2learn",
+      "ar": "تو ليرن"
+    },
+    "isPublished": false,
+    "featured": false,
+    "tags": [],
+    "status": "internal",
+    "stage": "not-published",
+    "source": {
+      "workspace": "workspace/merged/2learn",
+      "last_reviewed": "2026-11-30"
+    },
+    "primaryCategoryId": "learning",
+    "portfolioVisibility": "unlisted",
+    "mergedInto": {
+      "projectSlug": "mozakarti"
+    }
+  },
+  {
+    "id": "apexyard-quiz-builder",
+    "slug": "quiz-builder",
+    "title": {
+      "en": "Quiz Builder",
+      "ar": "باني الاختبارات"
+    },
+    "description": {
+      "en": "Quiz Builder",
+      "ar": "باني الاختبارات"
+    },
+    "meta": {
+      "en": "",
+      "ar": ""
+    },
+    "category": "learning",
+    "client": {
+      "en": "",
+      "ar": ""
+    },
+    "role": {
+      "en": "",
+      "ar": ""
+    },
+    "year": "2026",
+    "imageSrc": "",
+    "galleryImages": [],
+    "contentMDX": {
+      "en": "Quiz Builder",
+      "ar": "باني الاختبارات"
+    },
+    "isPublished": false,
+    "featured": false,
+    "tags": [],
+    "status": "internal",
+    "stage": "not-published",
+    "source": {
+      "workspace": "workspace/merged/03-quiz",
+      "last_reviewed": "2026-11-30"
+    },
+    "primaryCategoryId": "learning",
+    "portfolioVisibility": "unlisted",
+    "mergedInto": {
+      "projectSlug": "mozakarti"
+    }
+  },
+  {
+    "id": "apexyard-competitive-arcade",
+    "slug": "competitive-arcade",
+    "title": {
+      "en": "Competitive Arcade",
+      "ar": "الألعاب التنافسية"
+    },
+    "description": {
+      "en": "Competitive Arcade",
+      "ar": "الألعاب التنافسية"
+    },
+    "meta": {
+      "en": "",
+      "ar": ""
+    },
+    "category": "games",
+    "client": {
+      "en": "",
+      "ar": ""
+    },
+    "role": {
+      "en": "",
+      "ar": ""
+    },
+    "year": "2026",
+    "imageSrc": "",
+    "galleryImages": [],
+    "contentMDX": {
+      "en": "Competitive Arcade",
+      "ar": "الألعاب التنافسية"
+    },
+    "isPublished": false,
+    "featured": false,
+    "tags": [],
+    "status": "internal",
+    "stage": "not-published",
+    "source": {
+      "workspace": "workspace/merged/competitive-arcade",
+      "last_reviewed": "2026-11-30"
+    },
+    "primaryCategoryId": "games",
+    "portfolioVisibility": "unlisted",
+    "mergedInto": {
+      "projectSlug": "yalla-nel3ab"
+    }
+  },
+  {
     "id": "apexyard-badel-el-harf",
     "slug": "badel-el-harf",
     "title": {
@@ -3845,6 +4164,10 @@ export const PORTFOLIO_PROJECTS = [
   {
     "id": "apexyard-hafiz",
     "slug": "hafiz",
+      "portfolioVisibility": "unlisted",
+      "mergedInto": {
+        "projectSlug": "dawr"
+      },
     "title": {
       "en": "hafiz",
       "ar": "hafiz"
@@ -4114,8 +4437,12 @@ export const PORTFOLIO_PROJECTS = [
     },
     "year": "2026",
     "liveUrl": "https://harnessatlas.vercel.app/",
-    "imageSrc": "/projects/harness-atlas/cover.webp",
-    "galleryImages": [],
+    "imageSrc": "/projects/harness-atlas/cover-2026-11-24.webp",
+    "galleryImages": [
+      "/projects/harness-atlas/map.webp",
+      "/projects/harness-atlas/compare.webp",
+      "/projects/harness-atlas/mobile.webp"
+    ],
     "contentMDX": {
       "en": "# Harness Atlas\n\nAn interactive map of the tools, memory, permissions, and other capabilities that make an AI agent work.\n\n## Features\n\n- Interactive capability map\n- Explore agent hosts and tools\n- Analyze and organize your stack",
       "ar": "# أطلس هارنس\n\nخريطة تفاعلية للأدوات والذاكرة والصلاحيات والقدرات التي تساعد وكيل الذكاء الاصطناعي على العمل.\n\n## الميزات\n\n- خريطة تفاعلية للقدرات\n- استكشاف بيئات الوكلاء وأدواتها\n- تحليل مجموعة أدواتك وتنظيمها"
@@ -5545,6 +5872,10 @@ export const PORTFOLIO_PROJECTS = [
   {
     "id": "apexyard-meshwary",
     "slug": "meshwary",
+      "progress": {
+        "en": "Offline visits and story previews are in private review.",
+        "ar": "الزيارات من غير نت ومعاينة القصة في مراجعة خاصة."
+      },
     "title": {
       "en": "Meshwary",
       "ar": "مشواري"
@@ -5897,6 +6228,10 @@ export const PORTFOLIO_PROJECTS = [
   {
     "id": "apexyard-mozakarti",
     "slug": "mozakarti",
+      "progress": {
+        "en": "Quiz imports and linked review are in private review.",
+        "ar": "استيراد الأسئلة وربطها بالمراجعة في مراجعة خاصة."
+      },
     "title": {
       "en": "Mozakarti",
       "ar": "مذاكرتي"
@@ -10558,6 +10893,10 @@ export const PORTFOLIO_PROJECTS = [
   {
     "id": "apexyard-yalla-nel3ab",
     "slug": "yalla-nel3ab",
+      "progress": {
+        "en": "Offline arcade night is in private review.",
+        "ar": "ليلة التحديات من غير نت في مراجعة خاصة."
+      },
     "title": {
       "en": "Yalla Nel3ab",
       "ar": "يلا نلعب"
