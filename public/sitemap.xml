@@ -163,8 +163,6 @@
   <url><loc>https://dev2stage.vercel.app/ar/projects/zakarti</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/daftar-eilti-el-sehhi</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/daftar-eilti-el-sehhi</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/ahwagi</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/ahwagi</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/fisal</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/fisal</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/souqna-el-osboui</loc></url>
@@ -203,8 +201,8 @@
   <url><loc>https://dev2stage.vercel.app/ar/projects/tool-gateway</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/waraki</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/waraki</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/coffee-scene</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/coffee-scene</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/qahwa</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/qahwa</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/dev-tools-toolbox</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/dev-tools-toolbox</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/brand-studio</loc></url>
@@ -319,6 +317,16 @@
   <url><loc>https://dev2stage.vercel.app/ar/projects/trust-canvas</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/aleef</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/aleef</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/mukhtabar</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/mukhtabar</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/hirafi</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/hirafi</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/hudoor</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/hudoor</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/barah</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/barah</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/nafas-taweel</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/nafas-taweel</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/mi3ad</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/mi3ad</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/audit-tool</loc></url>
@@ -333,4 +341,8 @@
   <url><loc>https://dev2stage.vercel.app/ar/projects/build-brief</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/mofakker</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/mofakker</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/ahwagi</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/ahwagi</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/coffee-scene</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/coffee-scene</loc></url>
 </urlset>
