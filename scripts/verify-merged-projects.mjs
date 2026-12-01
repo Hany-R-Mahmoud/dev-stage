@@ -77,7 +77,12 @@ for (const projects of [[...curated, dev2ops], PORTFOLIO_PROJECTS]) {
   assert.equal(releaseDonor.mergedInto?.projectSlug,'growth-kit');
   assert.equal(releaseDonor.mergedInto?.mergedAt,'2026-11-25');
   assert.equal(releaseDonor.mergedInto?.toolUrl,'https://etlaqa-kit.vercel.app/#releases');
-  assert.equal(groups.find(g=>g.destination.slug==='growth-kit')?.donors.length,1);
+  assert.equal(groups.find(g=>g.destination.slug==='growth-kit')?.donors.length,2);
+  for (const [slug, projectSlug] of [["speedscholar","brainleague"],["bombparty","sahra"],["minasat-nashr","growth-kit"],["bayty","baytna"],["eldakheel","sahra"]]) {
+    assert.equal(find(merged, slug)?.mergedInto?.projectSlug, projectSlug);
+    assert.ok(!find(active, slug));
+    assert.ok(find(routable, slug)?.liveUrl);
+  }
   assert.ok(launchBase,'Etlaqa Kit must remain active under the growth-kit slug');
   assert.equal(launchBase.title.en,'Etlaqa Kit');
   assert.equal(launchBase.title.ar,'إطلاقة');
