@@ -188,6 +188,15 @@ const portfolioIdentityOverrides = {
 };
 
 const portfolioImageOverrides = {
+  'harness-atlas': {
+    liveUrl: 'https://harnessatlas.vercel.app/',
+    imageSrc: '/projects/harness-atlas/cover-2026-11-24.webp',
+    galleryImages: [
+      '/projects/harness-atlas/map.webp',
+      '/projects/harness-atlas/compare.webp',
+      '/projects/harness-atlas/mobile.webp',
+    ],
+  },
   focussessionflow: {
     liveUrl: 'https://focus-session-flow.vercel.app/',
     logoSrc: 'https://focus-session-flow.vercel.app/brand/focus-flow-mark.png',
