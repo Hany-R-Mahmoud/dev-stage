@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { FEATURED_PROJECT_SLUGS, MAP_CRACK_LANDING_SCREENSHOTS, SHOWROOM_PROJECTS, getFullLandingScreenshot, withFeaturedScreenshots } from '../src/data/featuredProjects';
+import { getShowcaseAction } from '../src/data/showcaseCopy';
 import { getProjectDirectory } from '../src/lib/projectDirectory';
 import { featuredCardId, navigationEntriesFor, navigationEntry, navigationPosition, openCategory, readSiteRoute, sitePath } from '../src/lib/showroomNavigation';
 
@@ -26,6 +27,21 @@ for (const slug of FEATURED_PROJECT_SLUGS) {
   assert.ok(fullPath && existsSync(new URL(`../public${fullPath}`, import.meta.url)), `Missing full screenshot for ${slug}`);
   if (slug === 'map-crack') assert.equal(featured.imageSrc, MAP_CRACK_LANDING_SCREENSHOTS.ar);
 }
+
+const mapCrack = active.find(project => project.slug === 'map-crack')!;
+const dawak = active.find(project => project.slug === 'dawak')!;
+const clinic = active.find(project => project.slug === 'tabeeb-flow')!;
+const workspace = active.find(project => project.slug === 'dev-hq')!;
+assert.match(mapCrack.description.en, /four choices/);
+assert.match(mapCrack.description.ar, /أربع إجابات/);
+assert.ok(mapCrack.features?.every(feature => !feature.en.includes('pin placement')));
+assert.equal(getShowcaseAction(mapCrack, 'en'), 'Play Map-Crack');
+assert.equal(getShowcaseAction(dawak, 'ar'), 'شوف صور التطبيق');
+assert.equal(getShowcaseAction(clinic, 'en'), 'Sign-in and demo');
+assert.equal(getShowcaseAction(workspace, 'en'), 'Open workspace (sign-in required)');
+assert.equal(getShowcaseAction({ ...clinic, liveUrl: 'https://example.com/' }, 'en'), undefined);
+assert.equal(getShowcaseAction({ ...dawak, liveUrl: 'https://example.com/' }, 'ar'), undefined);
+assert.equal(getShowcaseAction({ ...workspace, mergedInto: { projectSlug: 'map-crack' } }, 'en'), undefined);
 
 const direct = readSiteRoute('/ar/showroom', '?category=games');
 assert.deepEqual(direct, { page: 'showroom', language: 'ar', category: 'games', query: '', about: false });

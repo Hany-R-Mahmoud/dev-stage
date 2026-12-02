@@ -1,5 +1,6 @@
 import type { Language, Project } from '../types';
 import { CATEGORY_BY_ID } from '../data/projectCategories';
+import { getShowcaseAction } from '../data/showcaseCopy';
 import { ProjectLogo } from './ProjectLogo';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -7,6 +8,7 @@ type Props = { project: Project; language: Language; onOpenDetails: (project: Pr
 
 export function ProjectCard({ project, language, onOpenDetails }: Props) {
   const isAr = language === 'ar';
+  const action = getShowcaseAction(project, language);
   const category = project.primaryCategoryId ? CATEGORY_BY_ID[project.primaryCategoryId] : undefined;
   return (
     <article className="group relative flex w-full flex-col overflow-hidden border border-[#1A1A1A]/20 bg-[#F9F8F6] text-left transition-[border-color,box-shadow] duration-300 hover:border-[#D4AF37] hover:shadow-xl motion-reduce:transition-none dark:border-white/20 dark:bg-[#141312] dark:hover:border-[#D4AF37] rtl:text-right">
@@ -32,7 +34,7 @@ export function ProjectCard({ project, language, onOpenDetails }: Props) {
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-[#1A1A1A]/10 px-5 py-3 text-xs dark:border-white/10">
         {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer"
           className="inline-flex min-h-11 items-center gap-1 font-mono text-[10px] font-semibold text-[#6C6863] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] dark:text-[#A39E98]">
-          {project.mergedInto ? (isAr ? 'النسخة السابقة' : 'Previous version') : (isAr ? 'زيارة الموقع' : 'Visit website')} <ArrowUpRight className="h-3.5 w-3.5 text-[#A88620] dark:text-[#D4AF37]"/>
+          {project.mergedInto ? (isAr ? 'النسخة السابقة' : 'Previous version') : (action ?? (isAr ? 'زيارة الموقع' : 'Visit website'))} <ArrowUpRight className="h-3.5 w-3.5 text-[#A88620] dark:text-[#D4AF37]"/>
         </a>}
         <a id={`project-details-${project.slug}`} href={`/${language}/projects/${project.slug}`} onClick={event => {
           if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -40,7 +42,7 @@ export function ProjectCard({ project, language, onOpenDetails }: Props) {
           onOpenDetails(project, event.currentTarget.id);
         }}
           className="inline-flex min-h-11 items-center gap-1 font-semibold text-[#1A1A1A] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] dark:text-[#F4F2ED]">
-          {isAr ? 'التفاصيل' : 'Details'} <ArrowUpRight className="h-4 w-4 text-[#A88620] dark:text-[#D4AF37]"/>
+          {(!project.liveUrl && action) || (isAr ? 'التفاصيل' : 'Details')} <ArrowUpRight className="h-4 w-4 text-[#A88620] dark:text-[#D4AF37]"/>
         </a>
       </div>
     </article>

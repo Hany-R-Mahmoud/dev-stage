@@ -1,5 +1,6 @@
 import type { Project } from '../types';
 import { PORTFOLIO_PROJECTS } from './portfolioData';
+import { withShowcaseCopy } from './showcaseCopy';
 
 const dawak: Project = {
   id: 'apexyard-dawak',
@@ -24,7 +25,7 @@ const dawak: Project = {
   tags: ['Android', 'Kotlin', 'Jetpack Compose'],
 };
 
-export const SHOWROOM_PROJECTS = [...PORTFOLIO_PROJECTS, dawak];
+export const SHOWROOM_PROJECTS = [...PORTFOLIO_PROJECTS.map(withShowcaseCopy), dawak];
 
 export const FEATURED_PROJECT_SLUGS = [
   'map-crack',
