@@ -54,6 +54,7 @@ export function WorksWheel({ items, language, showroomHref, onNavigate }: {
   const cards = useRef<(HTMLAnchorElement | null)[]>([]);
   const turn = useRef(0);
   const target = useRef(0);
+  const start = useRef(0);
   const requestDraw = useRef<(() => void) | null>(null);
   const drag = useRef<{ x: number; y: number; from: number } | null>(null);
   const dragged = useRef(false);
@@ -66,7 +67,7 @@ export function WorksWheel({ items, language, showroomHref, onNavigate }: {
   const Forward = isAr ? ArrowLeft : ArrowRight;
 
   const go = useCallback((position: number) => {
-    target.current = clamp(position, 0, count);
+    target.current = clamp(position, start.current, count);
     requestDraw.current?.();
   }, [count]);
 
@@ -117,7 +118,12 @@ export function WorksWheel({ items, language, showroomHref, onNavigate }: {
     const measure = () => {
       const width = scene.clientWidth;
       const height = scene.clientHeight;
-      const mobile = width < 680;
+      const mobile = window.matchMedia('(max-width: 700px)').matches;
+      const firstPosition = mobile ? 1 : 0;
+      if (start.current !== firstPosition) {
+        if (target.current <= 1) turn.current = target.current = firstPosition;
+        start.current = firstPosition;
+      }
       cardW = Math.min(height * CARD_H * CARD_RATIO, width * (mobile ? .67 : CARD_MAX_W));
       const cardH = cardW / CARD_RATIO;
       ringR = Math.min(cardH * RING_R, width * (mobile ? .32 : .5));
@@ -136,7 +142,7 @@ export function WorksWheel({ items, language, showroomHref, onNavigate }: {
       if (event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
       const previous = target.current;
       const up = event.deltaY < 0;
-      if ((up && previous <= 0) || (!up && previous >= count)) return;
+      if ((up && previous <= start.current) || (!up && previous >= count)) return;
       event.preventDefault();
       if (!previous && !up) {
         openedAt = performance.now();
@@ -151,6 +157,7 @@ export function WorksWheel({ items, language, showroomHref, onNavigate }: {
     }
 
     requestDraw.current = schedule;
+    measure();
     const observer = new ResizeObserver(measure);
     observer.observe(scene);
     scene.addEventListener('wheel', onWheel, { passive: false });
