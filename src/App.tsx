@@ -28,7 +28,7 @@ function readTheme(): Theme {
 }
 
 export default function App() {
-  const { route, sections, go, follow, updateShowroom, chooseCategory, switchLanguage, backToShowroom } = useSiteNavigation();
+  const { route, sections, featuredSlug, fromFeatured, go, follow, updateShowroom, chooseCategory, switchLanguage, backToListing } = useSiteNavigation();
   const { language } = route;
   const isAr = language === 'ar';
   const [theme, setTheme] = useState<Theme>(readTheme);
@@ -143,13 +143,13 @@ export default function App() {
         aboutHref={about ? undefined : aboutHref} onNavigate={follow} />
 
       {route.page === 'landing' && (
-        <LandingHero language={language} groups={directory.categoryGroups} projects={directory.active} onNavigate={follow} />
+        <LandingHero language={language} groups={directory.categoryGroups} projects={directory.active} onNavigate={follow} initialProjectSlug={featuredSlug} />
       )}
       {showroom && (
         <main className="relative z-10 mx-auto max-w-[1440px] space-y-10 px-4 py-8 sm:px-8 md:py-12 lg:px-16">
           {about ? (
             <section id="about" aria-labelledby="page-heading" className="max-w-4xl space-y-5">
-              <button type="button" className={returnClass} onClick={backToShowroom}>
+              <button type="button" className={returnClass} onClick={backToListing}>
                 <Back size={16} aria-hidden="true" />{isAr ? 'الرجوع للمعرض' : 'Back to the showroom'}
               </button>
               <h1 id="page-heading" tabIndex={-1} className="text-4xl font-extrabold sm:text-5xl">{isAr ? 'عنّي' : 'About me'}</h1>
@@ -171,12 +171,12 @@ export default function App() {
       )}
       {route.page === 'project' && (
         project ? (
-          <ProjectDetailPage project={project} mergeDestination={mergeDestination} language={language} onBack={backToShowroom} />
+          <ProjectDetailPage project={project} mergeDestination={mergeDestination} language={language} onBack={backToListing} fromFeatured={fromFeatured} />
         ) : (
           <main className="relative z-10 mx-auto min-h-[60vh] max-w-[900px] space-y-5 px-5 py-12 md:px-16">
             <h1 id="page-heading" tabIndex={-1} className="text-4xl font-bold">{isAr ? 'المشروع غير متاح' : 'Project unavailable'}</h1>
             <p className="text-[var(--fg-warm-grey)]">{isAr ? 'تقدر تستكشف باقي المشاريع في المعرض.' : 'You can explore the rest of the projects in the showroom.'}</p>
-            <button type="button" className={returnClass} onClick={backToShowroom}>{isAr ? 'الرجوع للمعرض' : 'Back to the showroom'}</button>
+            <button type="button" className={returnClass} onClick={backToListing}>{isAr ? 'الرجوع للمعرض' : 'Back to the showroom'}</button>
           </main>
         )
       )}
