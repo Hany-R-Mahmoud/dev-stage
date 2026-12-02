@@ -41,6 +41,13 @@
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+      transition: none;
+    }
+  }
+
   html[dir="rtl"] {
     font-family: 'Cairo', sans-serif;
     line-height: 1.75;

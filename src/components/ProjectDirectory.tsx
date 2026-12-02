@@ -1,156 +1,213 @@
-import React from 'react';
-import { ChevronDown, Filter, Search } from 'lucide-react';
+import { useRef } from 'react';
+import { ChevronDown, Filter, Search, SlidersHorizontal } from 'lucide-react';
 import type { Language, Project } from '../types';
-import type { CategoryGroup } from '../lib/projectDirectory';
-import type { ProjectCategoryId } from '../data/projectCategories';
+import { CATEGORY_BY_ID, type ProjectCategoryId } from '../data/projectCategories';
+import { hasRealProjectImage, type CategoryGroup } from '../lib/projectDirectory';
+import type { ShowroomSections } from '../lib/showroomNavigation';
 import { ProjectCard } from './ProjectCard';
 
-const KEY = 'devstage-directory-v2';
-type Persisted = { selected: string; allOpen: string[]; singleOpen: boolean };
-type ExploreRequest = { id: ProjectCategoryId; token: number } | null;
+const previewSize = 6;
+const normalizeSearch = (value: string) =>
+  value.normalize('NFD').replace(/\p{M}|ـ/gu, '').toLowerCase().replace(/[-_\s]+/g, '');
+
 type Props = {
   groups: CategoryGroup[];
   mergedProjects: Project[];
   language: Language;
-  onOpenDetails: (project: Project) => void;
-  exploreRequest: ExploreRequest;
+  category: ProjectCategoryId | null;
+  query: string;
+  sections: ShowroomSections;
+  onCategoryChange: (category: ProjectCategoryId | null) => void;
+  onQueryChange: (query: string) => void;
+  onSectionsChange: (sections: ShowroomSections) => void;
+  onOpenDetails: (project: Project, focusId?: string) => void;
 };
-function readPersisted(): Persisted | null {
-  if (typeof window === 'undefined') return null;
-  try {
-    const value = window.sessionStorage.getItem(KEY);
-    return value ? JSON.parse(value) as Persisted : null;
-  } catch { return null; }
-}
 
-const normalizeSearch = (value: string) =>
-  value.normalize('NFD').replace(/\p{M}|ـ/gu, '').toLowerCase().replace(/[-_\s]+/g, '');
+const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#86651d] dark:focus-visible:outline-[#D4AF37]';
+const subdued = 'text-[#665e52] dark:text-[#b6ab9e]';
+const field = 'flex min-h-11 items-center gap-2 rounded-md border border-[#1A1A1A]/20 px-3 dark:border-white/25';
 
-export function ProjectDirectory({groups,mergedProjects,language,onOpenDetails,exploreRequest}:Props) {
-  const isAr=language==='ar';
-  const [query,setQuery]=React.useState(()=>typeof window==='undefined'?'':new URLSearchParams(window.location.search).get('q')??'');
-  // Mirror the search into ?q= (replace, not push) so Reload and Back restore it.
-  React.useEffect(()=>{
-    const params=new URLSearchParams(window.location.search);
-    if(query)params.set('q',query);else params.delete('q');
-    const search=params.toString();
-    const next=window.location.pathname+(search?`?${search}`:'')+window.location.hash;
-    if(next!==window.location.pathname+window.location.search+window.location.hash)window.history.replaceState(window.history.state,'',next);
-  },[query]);
+export function ProjectDirectory({
+  groups, mergedProjects, language, category, query, sections, onCategoryChange, onQueryChange, onSectionsChange, onOpenDetails,
+}: Props) {
+  const isAr = language === 'ar';
+  const searchInput = useRef<HTMLInputElement>(null);
+  const categoryFilter = useRef<HTMLSelectElement>(null);
+  const format = (count: number) => count.toLocaleString(isAr ? 'ar-EG' : 'en');
+  const selected = groups.find(group => group.category.id === category);
+  const visibleGroups = selected ? [selected] : groups;
+  const visibleIds = visibleGroups.map(group => group.category.id);
   const searchTerm = normalizeSearch(query);
-  const matches = searchTerm ? [...groups.flatMap(group=>group.projects), ...mergedProjects].filter(project =>
-    [project.slug, project.title.en, project.title.ar, project.description.en, project.description.ar, ...project.tags]
-      .some(value => normalizeSearch(value).includes(searchTerm))
-  ) : [];
-  const groupIds=groups.map(group=>group.category.id);
-  const [selected,setSelected]=React.useState<string>(()=>readPersisted()?.selected??'all');
-  const [allOpen,setAllOpen]=React.useState<string[]>(()=>{
-    const cached=readPersisted();
-    return cached ? cached.allOpen : (groups.length ? [groups[0].category.id] : []);
-  });
-  const [singleOpen,setSingleOpen]=React.useState<boolean>(()=>readPersisted()?.singleOpen??true);
-  const validSelected=selected==='all'||groupIds.includes(selected as ProjectCategoryId)?selected:'all';
-  const safeAllOpen=allOpen.filter(id=>groupIds.includes(id as ProjectCategoryId));
-  const visibleGroups=validSelected==='all'?groups:groups.filter(group=>group.category.id===validSelected);
-  const isExpanded=(id:string)=>validSelected==='all'?safeAllOpen.includes(id):singleOpen;
-  const setCategory=(id:string)=>{
-    setSelected(id);
-    if(id!=='all')setSingleOpen(true);
-  };
-  const toggle=(id:string)=>{
-    if(validSelected!=='all'){setSingleOpen(v=>!v);return;}
-    setAllOpen(current=>current.includes(id)?current.filter(value=>value!==id):[...current,id]);
-  };
-  const expandAll=()=>validSelected==='all'?setAllOpen([...groupIds]):setSingleOpen(true);
-  const collapseAll=()=>validSelected==='all'?setAllOpen([]):setSingleOpen(false);
+  const currentTotal = visibleGroups.reduce((sum, group) => sum + group.projects.length, 0);
+  const matches = searchTerm
+    ? [
+      ...visibleGroups.flatMap(group => group.projects),
+      ...mergedProjects.filter(project => !selected || project.primaryCategoryId === selected.category.id),
+    ].filter(project =>
+      [project.slug, project.title.en, project.title.ar, project.description.en, project.description.ar, ...project.tags]
+        .some(value => normalizeSearch(value).includes(searchTerm)),
+    )
+    : [];
 
-  React.useEffect(()=>{
-    try { window.sessionStorage.setItem(KEY,JSON.stringify({selected:validSelected,allOpen:safeAllOpen,singleOpen})); } catch { /* session storage optional */ }
-  },[validSelected,allOpen,singleOpen,groups]);
+  function toggleCategory(id: ProjectCategoryId) {
+    const open = sections.open.includes(id) ? sections.open.filter(openId => openId !== id) : [...sections.open, id];
+    onSectionsChange({ ...sections, open });
+  }
 
-  React.useEffect(()=>{
-    if(!exploreRequest||!groupIds.includes(exploreRequest.id))return;
-    setSelected(exploreRequest.id);
-    setQuery('');
-    setSingleOpen(true);
-    const raf=window.requestAnimationFrame(()=>{
-      const heading=document.getElementById(`category-heading-${exploreRequest.id}`);
-      heading?.scrollIntoView({behavior:'smooth',block:'start'});
-      heading?.focus({preventScroll:true});
+  function setAll(expanded: boolean) {
+    const hiddenOpen = sections.open.filter(id => !visibleIds.includes(id));
+    onSectionsChange({
+      open: expanded ? [...hiddenOpen, ...visibleIds] : hiddenOpen,
+      full: sections.full.filter(id => !visibleIds.includes(id)),
     });
-    return ()=>window.cancelAnimationFrame(raf);
-  },[exploreRequest?.token]);
+  }
 
-  const currentTotal=visibleGroups.reduce((sum,group)=>sum+group.projects.length,0);
+  function clearSearch() {
+    onQueryChange('');
+    searchInput.current?.focus({ preventScroll: true });
+  }
+
   return (
-    <section id="project-showroom" className="scroll-mt-24 space-y-6 pt-6" aria-labelledby="directory-heading">
-      <div className="flex flex-wrap items-end justify-between gap-5 border-b border-[#1A1A1A]/15 pb-5 dark:border-white/15">
-        <div>
-          <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#A88620] dark:text-[#D4AF37]">{isAr?'استكشف حسب المجال':'EXPLORE BY PURPOSE'}</p>
-          <h2 id="directory-heading" className="mt-2 font-serif-luxury text-3xl font-bold sm:text-4xl">{isAr?'معرض المشاريع':'Project Showroom'}</h2>
-          <p role="status" className="mt-2 text-sm text-[#6C6863] dark:text-[#A39E98]">{searchTerm
-            ? (isAr ? `${matches.length} نتيجة بحث` : `${matches.length} search results`)
-            : (isAr ? `${currentTotal} مشروعًا في العرض الحالي` : `${currentTotal} projects in this view`)}</p>
-        </div>
-        {groups.length>0&&<div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">
-          <label className="flex min-h-11 flex-1 items-center gap-2 border border-[#1A1A1A]/20 bg-[#EBE5DE] px-3 focus-within:ring-2 focus-within:ring-[#D4AF37] dark:border-white/20 dark:bg-[#1A1918] sm:flex-none">
-            <Search className="h-4 w-4 shrink-0 text-[#A88620] dark:text-[#D4AF37]" aria-hidden="true"/>
-            <span className="sr-only">{isAr?'ابحث في كل المشاريع':'Search all projects'}</span>
-            <input type="search" value={query} onChange={event=>setQuery(event.target.value)}
-              placeholder={isAr?'ابحث في كل المشاريع':'Search all projects'}
-              className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none"/>
+    <section id="project-showroom" className="space-y-6" aria-labelledby="page-heading">
+      <div className="space-y-4 border-b border-[#1A1A1A]/15 pb-6 dark:border-white/20">
+        <h1 id="page-heading" tabIndex={-1} className="text-4xl font-extrabold sm:text-5xl">
+          {isAr ? 'معرض المشاريع' : 'Project showroom'}
+        </h1>
+        <div className="flex flex-wrap items-center gap-3">
+          <label className={`${field} min-w-0 flex-[1_1_14rem] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#86651d] sm:max-w-sm dark:focus-within:outline-[#D4AF37]`}>
+            <Search size={17} className="shrink-0" aria-hidden="true" />
+            <span className="sr-only">{isAr ? 'ابحث في المشاريع' : 'Search projects'}</span>
+            <input ref={searchInput} type="search" value={query} onChange={event => onQueryChange(event.currentTarget.value)}
+              placeholder={isAr ? 'ابحث في المشاريع' : 'Search projects'}
+              className="min-w-0 flex-1 py-2 text-base outline-none placeholder:text-[#665e52] dark:placeholder:text-[#b6ab9e]" />
           </label>
-          <label htmlFor="project-category-filter" className="flex min-h-11 flex-1 items-center gap-2 border border-[#1A1A1A]/20 bg-[#EBE5DE] px-3 dark:border-white/20 dark:bg-[#1A1918] sm:flex-none">
-            <Filter className="h-4 w-4 shrink-0 text-[#A88620] dark:text-[#D4AF37]" aria-hidden="true"/>
-            <span className="sr-only">{isAr?'تصفية الأقسام':'Filter categories'}</span>
-            <select id="project-category-filter" value={validSelected} onChange={e=>{ setQuery(''); setCategory(e.target.value); }}
-              className="min-w-0 flex-1 bg-transparent py-2 text-sm text-[#1A1A1A] focus-visible:outline-none dark:text-[#F4F2ED] sm:min-w-48">
-              <option value="all">{isAr?'كل الأقسام':'All categories'}</option>
-              {groups.map(group=><option key={group.category.id} value={group.category.id}>{group.category.title[language]} ({group.projects.length})</option>)}
+          <label className={`${field} min-w-0 flex-[1_1_13rem] sm:max-w-72`}>
+            <Filter size={16} className="shrink-0" aria-hidden="true" />
+            <span className="sr-only">{isAr ? 'تصفية الأقسام' : 'Filter categories'}</span>
+            <select ref={categoryFilter} value={selected?.category.id ?? ''} onChange={event => {
+              const value = event.currentTarget.value;
+              const id = groups.find(group => group.category.id === value)?.category.id ?? null;
+              onCategoryChange(id);
+            }} className={`min-w-0 w-full py-2 text-sm ${focusRing}`}>
+              <option value="">{isAr ? 'كل الأقسام' : 'All categories'}</option>
+              {groups.map(group => (
+                <option key={group.category.id} value={group.category.id}>
+                  {group.category.title[language]} ({format(group.projects.length)})
+                </option>
+              ))}
             </select>
           </label>
-          {!searchTerm && <>
-            <button type="button" onClick={expandAll} className="min-h-11 px-2 text-xs font-semibold underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]">{isAr?'فتح كل الأقسام':'Expand all'}</button>
-            <button type="button" onClick={collapseAll} className="min-h-11 px-2 text-xs font-semibold underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]">{isAr?'إغلاق كل الأقسام':'Collapse all'}</button>
-          </>}
-        </div>}
+          {!searchTerm && visibleGroups.length > 0 && (
+            <details className="relative">
+              <summary className={`inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-md px-2 text-sm font-semibold ${focusRing}`}>
+                <SlidersHorizontal size={16} aria-hidden="true" />{isAr ? 'خيارات العرض' : 'View options'}
+              </summary>
+              <div className="absolute start-0 top-full z-20 grid min-w-max gap-0.5 rounded-md border border-[#1A1A1A]/20 bg-[#F9F8F6] p-1.5 shadow-lg sm:start-auto sm:end-0 dark:border-white/25 dark:bg-[#1A1918]">
+                <button type="button" onClick={() => setAll(true)} className={`min-h-11 rounded px-3 text-start text-sm hover:bg-[#EBE5DE] dark:hover:bg-white/10 ${focusRing}`}>
+                  {isAr ? 'فتح كل الأقسام' : 'Expand all sections'}
+                </button>
+                <button type="button" onClick={() => setAll(false)} className={`min-h-11 rounded px-3 text-start text-sm hover:bg-[#EBE5DE] dark:hover:bg-white/10 ${focusRing}`}>
+                  {isAr ? 'قفل كل الأقسام' : 'Collapse all sections'}
+                </button>
+              </div>
+            </details>
+          )}
+        </div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <p role="status" className={subdued}>
+            {searchTerm
+              ? (isAr ? `نتائج البحث: ${format(matches.length)}` : `Search results: ${format(matches.length)}`)
+              : (isAr ? `المشاريع النشطة: ${format(currentTotal)}` : `Active projects: ${format(currentTotal)}`)}
+          </p>
+          {selected && (
+            <button type="button" onClick={() => {
+              onCategoryChange(null);
+              categoryFilter.current?.focus({ preventScroll: true });
+            }}
+              className={`min-h-11 rounded underline underline-offset-4 ${focusRing}`}>
+              {isAr ? 'عرض كل الأقسام' : 'Show all categories'}
+            </button>
+          )}
+        </div>
       </div>
+
       {searchTerm ? (
-        matches.length ? <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {matches.map(project=><div key={project.slug} className="flex min-w-0">
-            <ProjectCard project={project} language={language} onOpenDetails={onOpenDetails}/>
-          </div>)}
-        </div> : <p>{isAr?'مفيش مشاريع مطابقة للبحث.':'No projects match your search.'}</p>
-      ) : <>
-      {visibleGroups.length===0&&<div className="space-y-3 border border-[#1A1A1A]/15 p-5 dark:border-white/15">
-        <p>{isAr?'لا توجد مشاريع نشطة في هذا القسم.':'No active projects in this category.'}</p>
-        <button type="button" onClick={()=>setCategory('all')} className="min-h-11 underline underline-offset-4">{isAr?'عرض كل الأقسام':'Reset category filter'}</button>
-      </div>}
-      <div className="space-y-3">
-        {visibleGroups.map(group=>{
-          const id=group.category.id;
-          const expanded=isExpanded(id);
-          const panelId=`category-panel-${id}`;
-          return <section key={id} className="border-b border-[#1A1A1A]/15 dark:border-white/15" aria-labelledby={`category-heading-${id}`}>
-            <h3 id={`category-heading-${id}`} tabIndex={-1} className="scroll-mt-28 outline-none">
-              <button type="button" aria-expanded={expanded} aria-controls={panelId} onClick={()=>toggle(id)}
-                className="flex min-h-20 w-full items-center justify-between gap-4 py-4 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]">
-                <span className="space-y-1">
-                  <span className="block font-serif-luxury text-xl font-semibold sm:text-2xl">{group.category.title[language]} <span className="ms-2 text-sm font-sans font-normal text-[#6C6863] dark:text-[#A39E98]">({group.projects.length})</span></span>
-                  <span className="block text-sm font-normal text-[#6C6863] dark:text-[#A39E98]">{group.category.description[language]}</span>
-                </span>
-                <ChevronDown aria-hidden="true" className={`h-5 w-5 shrink-0 text-[#A88620] transition-transform motion-reduce:transition-none dark:text-[#D4AF37] ${expanded?'rotate-180':''}`}/>
-              </button>
-            </h3>
-            {expanded&&<div id={panelId} className="grid grid-cols-1 gap-8 pb-8 md:grid-cols-2 lg:grid-cols-3">
-              {group.projects.map(project=><div key={project.slug} className="flex min-w-0">
-                <ProjectCard project={project} language={language} onOpenDetails={onOpenDetails}/>
-              </div>)}
-            </div>}
-          </section>;
-        })}
-      </div>
-      </>}
+        matches.length ? (
+          <ul className="grid list-none grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {matches.map(project => (
+              <li key={project.slug} className="flex min-w-0">
+                <ProjectCard project={project} language={language} onOpenDetails={onOpenDetails} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="space-y-2 rounded-xl border border-[#1A1A1A]/15 bg-[#EBE5DE]/40 p-5 dark:border-white/20 dark:bg-[#1A1918]">
+            <p>{isAr ? 'مفيش مشاريع مطابقة للبحث.' : 'No projects match your search.'}</p>
+            <button type="button" onClick={clearSearch} className={`min-h-11 rounded font-semibold underline underline-offset-4 ${focusRing}`}>
+              {isAr ? 'امسح البحث' : 'Clear search'}
+            </button>
+          </div>
+        )
+      ) : (
+        <div className="space-y-3">
+          {visibleGroups.map(group => {
+            const { id, title } = group.category;
+            const open = sections.open.includes(id);
+            const full = sections.full.includes(id);
+            const panelId = `category-panel-${id}`;
+            const total = group.projects.length;
+            const thumbnails = group.projects.filter(hasRealProjectImage).slice(0, 3);
+            const projects = full ? group.projects : group.projects.slice(0, previewSize);
+            return (
+              <section key={id} aria-labelledby={`category-heading-${id}`}
+                className="rounded-xl border border-[#1A1A1A]/15 bg-[#F9F8F6] dark:border-white/20 dark:bg-[#171513]">
+                <h2 id={`category-heading-${id}`} className="scroll-mt-24">
+                  <button type="button" id={`category-button-${id}`} aria-expanded={open} aria-controls={panelId} onClick={() => toggleCategory(id)}
+                    className={`flex min-h-20 w-full scroll-mt-24 items-center gap-3 rounded-xl px-3 py-4 text-start sm:gap-6 sm:px-5 ${focusRing}`}>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-base font-bold sm:text-xl">{title[language]}</span>
+                      <span className={`block text-xs font-normal sm:text-sm ${subdued}`}>
+                        {isAr ? `عدد المشاريع: ${format(total)}` : `${format(total)} projects`}
+                      </span>
+                    </span>
+                    <span className="flex shrink-0 gap-1.5" aria-hidden="true">
+                      {thumbnails.map((project, index) => (
+                        <img key={project.slug} src={project.imageSrc} alt="" width="80" height="50" loading="lazy" decoding="async"
+                          className={`${index > 1 ? 'hidden sm:block' : 'block'} aspect-[8/5] h-auto w-9 rounded bg-[#211d18] object-cover sm:w-16`} />
+                      ))}
+                    </span>
+                    <ChevronDown size={19} aria-hidden="true"
+                      className={`shrink-0 transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} />
+                  </button>
+                </h2>
+                <div id={panelId} hidden={!open}>
+                  {open && (
+                    <div className="space-y-4 border-t border-[#1A1A1A]/10 px-3 pb-4 pt-4 sm:p-5 dark:border-white/15">
+                      <ul className="grid list-none grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+                        {projects.map(project => (
+                          <li key={project.slug} className="flex min-w-0">
+                            <ProjectCard project={project} language={language} onOpenDetails={onOpenDetails} />
+                          </li>
+                        ))}
+                      </ul>
+                      {total > previewSize && (
+                        <button type="button" onClick={() => onSectionsChange({
+                          ...sections,
+                          full: full ? sections.full.filter(fullId => fullId !== id) : [...sections.full, id],
+                        })} aria-expanded={full} className={`min-h-11 rounded font-semibold underline underline-offset-4 ${focusRing}`}>
+                          {full
+                            ? (isAr ? 'عرض أول ٦ مشاريع' : 'Show the first six projects')
+                            : (isAr ? `عرض كل مشاريع القسم (${format(total)})` : `Show all projects in this category (${format(total)})`)}
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 }

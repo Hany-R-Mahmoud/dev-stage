@@ -8,6 +8,9 @@ type SeoPage = Readonly<{
   noindex?: boolean;
   type?: 'website' | 'article';
   imagePath?: string;
+  imageType?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   jsonLd?: unknown;
 }>;
 
@@ -79,9 +82,9 @@ export function updateSeoMetadata(page: SeoPage): void {
   upsertMeta('property', 'og:description', page.description);
   upsertMeta('property', 'og:type', page.type ?? 'website');
   upsertMeta('property', 'og:image', imageUrl);
-  upsertMeta('property', 'og:image:type', 'image/png');
-  upsertMeta('property', 'og:image:width', '1200');
-  upsertMeta('property', 'og:image:height', '630');
+  upsertMeta('property', 'og:image:type', page.imageType ?? 'image/png');
+  upsertMeta('property', 'og:image:width', String(page.imageWidth ?? 1200));
+  upsertMeta('property', 'og:image:height', String(page.imageHeight ?? 630));
   upsertMeta('property', 'og:image:alt', page.title);
   upsertMeta('property', 'og:locale', page.language === 'ar' ? 'ar_EG' : 'en_US');
   upsertMeta('name', 'twitter:card', 'summary_large_image');
