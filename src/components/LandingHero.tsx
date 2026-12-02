@@ -6,9 +6,6 @@ import { sitePath, type ShowroomRoute } from '../lib/showroomNavigation';
 import { WorksWheel, type WorksWheelItem } from './ui/works-wheel';
 import './landing-hero.css';
 
-export const LANDING_IMAGE = '/projects/map-crack/gameplay.jpg';
-export const LANDING_IMAGE_AR = '/projects/map-crack/arabic.jpg';
-
 function productUrl(value?: string) {
   if (!value) return undefined;
   try {
@@ -40,9 +37,7 @@ export function LandingHero({ language, groups, projects, onNavigate }: {
       id: project.slug,
       title: project.title[language],
       imageSrc: getProjectScreenshot(project, language),
-      imageAlt: isMap
-        ? (isAr ? 'مكان التخمين والإجابة على الكرة الأرضية داخل اللعبة' : 'A geography question and interactive globe in the game')
-        : project.title[language],
+      imageAlt: project.title[language],
       description: isMap
         ? (isAr ? 'لف الكرة الأرضية وخمّن مكان البلد.' : 'Spin the globe and guess where the country is.')
         : project.description[language],

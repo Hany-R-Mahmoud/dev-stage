@@ -1,4 +1,5 @@
 import type { Language, Project } from '../types';
+import { getProjectScreenshot } from '../data/featuredProjects';
 import { CATEGORY_BY_ID } from '../data/projectCategories';
 import { ProjectLogo } from './ProjectLogo';
 import { ArrowUpRight } from 'lucide-react';
@@ -13,8 +14,8 @@ export function ProjectCard({ project, language, onOpenDetails }: Props) {
       <button type="button" id={`project-card-${project.slug}`} onClick={event => onOpenDetails(project, event.currentTarget.id)}
         className="flex w-full flex-1 flex-col space-y-4 p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D4AF37] rtl:text-right">
         <div className="relative aspect-[16/10] overflow-hidden border border-[#1A1A1A]/20 bg-[#1A1A1A] dark:border-white/20">
-          <img src={project.imageSrc} alt={project.title[language]} loading="lazy"
-            className="h-full w-full object-contain transition-transform duration-500 motion-safe:group-hover:scale-105 motion-reduce:transition-none"/>
+          <img src={getProjectScreenshot(project, language)} alt={project.title[language]} loading="lazy"
+            className="h-full w-full object-contain"/>
           {category && <span className="absolute top-2.5 end-2.5 border border-[#D4AF37]/40 bg-[#1A1A1A]/90 px-2.5 py-1 text-[10px] font-medium text-[#F4F2ED]">{category.title[language]}</span>}
         </div>
         <div className="space-y-2">

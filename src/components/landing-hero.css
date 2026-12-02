@@ -63,7 +63,7 @@
   pointer-events: auto;
 }
 
-.works-wheel__face img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.works-wheel__face img { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
 .works-wheel__view {
   position: absolute;
   inset: auto .65rem .65rem auto;

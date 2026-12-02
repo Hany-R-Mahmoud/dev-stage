@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { FEATURED_PROJECT_SLUGS, getProjectScreenshot, withFeaturedScreenshots } from '../src/data/featuredProjects';
+import { FEATURED_PROJECT_SLUGS, getFullLandingScreenshot, getProjectScreenshot, withFeaturedScreenshots } from '../src/data/featuredProjects';
 import { PORTFOLIO_PROJECTS } from '../src/data/portfolioData';
 import { getProjectDirectory } from '../src/lib/projectDirectory';
 import { navigationEntry, navigationPosition, openCategory, readSiteRoute, sitePath } from '../src/lib/showroomNavigation';
@@ -20,6 +20,8 @@ for (const slug of FEATURED_PROJECT_SLUGS) {
   for (const language of ['en', 'ar'] as const) {
     const path = getProjectScreenshot(featured, language);
     assert.ok(existsSync(new URL(`../public${path}`, import.meta.url)), `Missing ${path}`);
+    const fullPath = getFullLandingScreenshot(featured, language);
+    assert.ok(fullPath && existsSync(new URL(`../public${fullPath}`, import.meta.url)), `Missing full screenshot for ${slug} (${language})`);
     if (slug === 'map-crack' && language === 'ar') assert.notEqual(path, featured.imageSrc);
   }
 }

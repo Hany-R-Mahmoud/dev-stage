@@ -1,5 +1,5 @@
 import React from 'react';
-import { getProjectScreenshot } from '../data/featuredProjects';
+import { getFullLandingScreenshot, getProjectScreenshot } from '../data/featuredProjects';
 import type { Language, Project } from '../types';
 import { ProjectLogo } from './ProjectLogo';
 import { VisitorCounter } from './VisitorCounter';
@@ -15,6 +15,7 @@ interface ProjectDetailPageProps {
 
 export function ProjectDetailPage({ project, mergeDestination, language, onBack }: ProjectDetailPageProps) {
   const isAr = language === 'ar';
+  const fullLandingScreenshot = getFullLandingScreenshot(project, language);
 
   return (
     <main
@@ -60,8 +61,17 @@ export function ProjectDetailPage({ project, mergeDestination, language, onBack 
 
         <MergedProjectNotice project={project} destination={mergeDestination} language={language} />
 
-        <figure className="aspect-[16/10] overflow-hidden border-2 border-[#D4AF37]/50 bg-[#1A1A1A]">
-          <img src={getProjectScreenshot(project, language)} alt={project.title[language]} className="h-full w-full object-contain" />
+        <figure className="space-y-2">
+          <img src={getProjectScreenshot(project, language)} alt={project.title[language]}
+            className="aspect-[16/10] w-full border-2 border-[#D4AF37]/50 bg-[#1A1A1A] object-contain" />
+          {fullLandingScreenshot && (
+            <figcaption>
+              <a href={fullLandingScreenshot} target="_blank" rel="noreferrer"
+                className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+                {isAr ? 'عرض لقطة الصفحة الرئيسية كاملة' : 'View the full landing page screenshot'}
+              </a>
+            </figcaption>
+          )}
         </figure>
 
         {project.galleryImages.length > 0 && (

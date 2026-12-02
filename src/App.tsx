@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { withFeaturedScreenshots } from './data/featuredProjects';
+import { MAP_CRACK_LANDING_SCREENSHOTS, withFeaturedScreenshots } from './data/featuredProjects';
 import { PORTFOLIO_PROJECTS, PORTFOLIO_PROFILE } from './data/portfolioData';
-import { LandingHero, LANDING_IMAGE, LANDING_IMAGE_AR } from './components/LandingHero';
+import { LandingHero } from './components/LandingHero';
 import { Navbar } from './components/Navbar';
 import { ProfileCard } from './components/ProfileCard';
 import { ProjectDetailPage } from './components/ProjectDetailPage';
@@ -110,7 +110,7 @@ export default function App() {
       : title;
     updateSeoMetadata({
       title: pageTitle, description, path, language,
-      imagePath: isAr ? LANDING_IMAGE_AR : LANDING_IMAGE, imageType: 'image/jpeg', imageWidth: 1440, imageHeight: 900,
+      imagePath: MAP_CRACK_LANDING_SCREENSHOTS[language], imageType: 'image/webp', imageWidth: 1280, imageHeight: 720,
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
