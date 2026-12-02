@@ -1,92 +1,57 @@
-import React from 'react';
-import { Language } from '../types';
+import type { MouseEvent } from 'react';
 import { Moon, Sun } from 'lucide-react';
+import type { Language } from '../types';
 import { DevStageLogoMark } from './DevStageLogoMark';
 
-interface NavbarProps {
+type NavbarProps = {
   language: Language;
-  onLanguageChange: (lang: Language) => void;
-  theme?: 'dark' | 'light';
-  onToggleTheme?: () => void;
-}
+  theme: 'dark' | 'light';
+  onLanguageChange: (language: Language) => void;
+  onToggleTheme: () => void;
+  aboutHref?: string;
+  onNavigate: (event: MouseEvent<HTMLAnchorElement>, href: string) => void;
+};
 
-export const Navbar: React.FC<NavbarProps> = ({
-  language,
-  onLanguageChange,
-  theme = 'dark',
-  onToggleTheme,
-}) => {
+const control = 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 text-sm font-bold transition-colors hover:bg-[var(--bg-taupe)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#86651d] dark:focus-visible:outline-[#D4AF37]';
+
+export function Navbar({ language, theme, onLanguageChange, onToggleTheme, aboutHref, onNavigate }: NavbarProps) {
   const isAr = language === 'ar';
   const isDark = theme === 'dark';
+  const home = `/${language}/`;
+  const themeLabel = isAr
+    ? (isDark ? 'الوضع الفاتح' : 'الوضع الداكن')
+    : (isDark ? 'Switch to light theme' : 'Switch to dark theme');
 
   return (
-    <header className={`sticky top-0 z-50 w-full border-b transition-all backdrop-blur-md ${
-      isDark 
-        ? 'border-white/10 bg-[#0E0D0C]/90 text-[#F4F2ED]' 
-        : 'border-[#1A1A1A]/15 bg-[#F9F8F6]/90 text-[#1A1A1A]'
-    }`}>
-      <nav aria-label={isAr ? 'التنقل الرئيسي' : 'Primary navigation'} className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-4 md:px-16">
-        
+    <header className="sticky top-0 z-50 border-b border-[#1A1A1A]/15 bg-[color-mix(in_srgb,var(--bg-alabaster)_94%,transparent)] backdrop-blur-md dark:border-white/15">
+      <nav aria-label={isAr ? 'التنقل الرئيسي' : 'Primary navigation'}
+        className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2.5 sm:px-8 md:py-3 lg:px-16">
         {/* Logo & Brand Monogram */}
-        <a
-          href={isAr ? '/ar/' : '/en/'}
-          className="flex items-center gap-3 text-start cursor-pointer group"
-          aria-label={isAr ? 'العودة إلى معرض ديف ستيج' : 'Return to Dev Stage portfolio'}
-        >
-          <DevStageLogoMark className="h-10 w-10 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5" />
-          <div className="flex flex-col">
-            <span className={`font-serif-luxury text-base font-bold tracking-wider uppercase leading-none ${
-              isDark ? 'text-[#F4F2ED]' : 'text-[#1A1A1A]'
-            }`}>
-              {isAr ? (
-                <>ديف <span className="text-[#D4AF37] font-serif-luxury font-normal">ستيج</span></>
-              ) : (
-                <>Dev <span className="text-[#D4AF37] font-serif-luxury font-normal">Stage</span></>
-              )}
-            </span>
-          </div>
+        <a href={home} id="home-link" onClick={event => onNavigate(event, home)}
+          className="flex min-h-11 items-center gap-2 rounded-md text-start font-extrabold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#86651d] dark:focus-visible:outline-[#D4AF37]"
+          aria-label={isAr ? 'ديف ستيج، الصفحة الرئيسية' : 'Dev Stage home'}>
+          <DevStageLogoMark className="h-9 w-9 shrink-0" />
+          <span className="leading-tight">{isAr ? 'ديف ستيج' : 'Dev Stage'}</span>
         </a>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-3 sm:gap-4">
-          
-          <div className="hidden items-center gap-3 sm:gap-4 md:flex">
-            {onToggleTheme && (
-              <button
-                onClick={onToggleTheme}
-                className={`flex items-center justify-center h-8 w-8 border transition-colors duration-300 cursor-pointer ${
-                  isDark
-                    ? 'border-white/20 hover:border-white text-[#F4F2ED] bg-[#181716]'
-                    : 'border-[#1A1A1A]/30 hover:border-[#1A1A1A] text-[#1A1A1A] bg-[#EBE5DE]/60'
-                }`}
-                title={isDark ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
-              >
-                {isDark ? (
-                  <Sun className="h-4 w-4 text-[#D4AF37]" />
-                ) : (
-                  <Moon className="h-4 w-4 text-[#D4AF37]" />
-                )}
-              </button>
-            )}
+        <div className="flex items-center gap-1 sm:gap-3">
+          {aboutHref && (
+            <a href={aboutHref} id="open-about" onClick={event => onNavigate(event, aboutHref)} className={control}>
+              {isAr ? 'عنّي' : 'About me'}
+            </a>
+          )}
+          <button type="button" onClick={onToggleTheme} className={control} title={themeLabel} aria-label={themeLabel}>
+            {isDark ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}
+          </button>
 
-            {/* Language Toggle */}
-            <button
-              onClick={() => onLanguageChange(isAr ? 'en' : 'ar')}
-              className={`flex items-center justify-center h-8 min-w-[34px] border px-2.5 text-xs font-bold tracking-wider uppercase transition-colors duration-300 cursor-pointer ${
-                isDark
-                  ? 'border-white/20 hover:border-white text-[#F4F2ED]'
-                  : 'border-[#1A1A1A]/30 hover:border-[#1A1A1A] text-[#1A1A1A]'
-              }`}
-              title={isAr ? 'Switch to English' : 'التحويل للعربية'}
-            >
-              <span className={`inline-flex items-center justify-center leading-none ${!isAr ? 'relative -top-[1.5px]' : ''}`}>
-                {isAr ? 'EN' : 'ع'}
-              </span>
-            </button>
-          </div>
-
+          {/* Language Toggle */}
+          <button type="button" onClick={() => onLanguageChange(isAr ? 'en' : 'ar')} className={control}
+            aria-label={isAr ? 'Switch to English' : 'التحويل للعربية'}>
+            <span lang={isAr ? 'en' : 'ar'}>{isAr ? 'EN' : 'ع'}</span>
+          </button>
         </div>
       </nav>
     </header>
   );
-};
+}

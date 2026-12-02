@@ -65,7 +65,7 @@ Spacing follows a 4px base. The working scale is 4, 8, 12, 16, 24, 32, 40, 48, 6
 
 - **Structure**: the carousel, directory cards, and project detail media use a 16:10 landscape frame suited to webpage screenshots.
 - **Surface**: dark matte backing with a restrained border so screenshots with different source ratios remain legible.
-- **Sizing**: the frame owns layout sizing; carousel images use `object-fill` to fill the 16:10 card completely, while directory and detail images use `object-contain` to preserve complete screenshots.
+- **Sizing**: the frame owns layout sizing. Carousel, directory, and detail images use `object-contain` to preserve the screenshot and its proportions.
 - **States**: default, hover scale on cards, active gallery selection, and modal thumbnail selection.
 - **Accessibility**: meaningful project images use the project title or a numbered screenshot description as alt text; decorative ambience remains empty-alt.
 
@@ -90,11 +90,12 @@ The project uses a mixed strategy: tonal shifts and fine borders define interfac
 - Accepted debt: none for the logo integration.
 
 
-## 9. Public domain directory & archive (2026-11-13)
+## 9. Landing, showroom, and archive
 
 - Visitors browse ten **use-case/domain** groups rather than technology platforms. The old technical `Web/Mobile/Tools` field remains legacy metadata only.
-- Each active category uses a quiet full-width disclosure row with bilingual name/description and unique count. The same gold/stone theme and 16:10 screenshots remain.
-- Accordion header is a native `h3 > button` with `aria-expanded`, `aria-controls`, clear focus ring and closed panels unmounted to prevent hidden keyboard focus.
-- The introduction retains the 3D focus rail, with one deterministic representative per active category and a separate category-exploration button.
+- The landing is a full-screen wheel. At rest, real project covers form a ring around the title. Turning the wheel opens a vertical drum and brings Map-Crack to the front. The project index and showroom entry stay visible as the featured project changes.
+- Each category uses one full-width disclosure button with a bilingual name, count, and project thumbnails. Expanded rows preview up to six cards. Visitors can show all projects in that category without expanding other rows.
+- The accordion uses native buttons with `aria-expanded`, `aria-controls`, and a visible focus ring. Closed panels have no focusable content.
 - The final merged archive is an independent, initially collapsed disclosure. Original donor detail routes remain.
-- Filter/expansion and merged toggle use session storage to survive mobile detail navigation. No rebrand or new UI dependencies.
+- Search and category selection live in the showroom URL. Each history entry keeps expanded rows, scroll position, and the card to focus on return.
+- Personal content appears on the showroom’s About screen. Both languages share the same header, theme, and falling-wave transition.
