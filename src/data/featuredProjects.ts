@@ -1,4 +1,4 @@
-import type { Language, Project } from '../types';
+import type { Project } from '../types';
 
 export const FEATURED_PROJECT_SLUGS = [
   'map-crack',
@@ -33,7 +33,9 @@ export function withFeaturedScreenshots(projects: readonly Project[]): Project[]
   return projects.map(project => {
     if (!featuredSlugs.has(project.slug)) return project;
 
-    const imageSrc = `/projects/${project.slug}/showroom-2026-12.webp`;
+    const imageSrc = project.slug === 'map-crack'
+      ? MAP_CRACK_LANDING_SCREENSHOTS.ar
+      : `/projects/${project.slug}/showroom-2026-12.webp`;
     const galleryImages = [...new Set([project.imageSrc, ...project.galleryImages])]
       .filter(image => image && image !== imageSrc);
 
@@ -41,15 +43,9 @@ export function withFeaturedScreenshots(projects: readonly Project[]): Project[]
   });
 }
 
-export function getProjectScreenshot(project: Project, language: Language): string {
-  return project.slug === 'map-crack' && language === 'ar'
-    ? MAP_CRACK_LANDING_SCREENSHOTS.ar
-    : project.imageSrc;
-}
-
-export function getFullLandingScreenshot(project: Project, language: Language): string | undefined {
+export function getFullLandingScreenshot(project: Project): string | undefined {
   if (!featuredSlugs.has(project.slug)) return undefined;
   return longLandingSlugs.has(project.slug)
     ? `/projects/${project.slug}/landing-full-2026-12.webp`
-    : getProjectScreenshot(project, language);
+    : project.imageSrc;
 }

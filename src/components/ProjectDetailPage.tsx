@@ -1,5 +1,5 @@
 import React from 'react';
-import { getFullLandingScreenshot, getProjectScreenshot } from '../data/featuredProjects';
+import { getFullLandingScreenshot } from '../data/featuredProjects';
 import type { Language, Project } from '../types';
 import { ProjectLogo } from './ProjectLogo';
 import { VisitorCounter } from './VisitorCounter';
@@ -15,7 +15,7 @@ interface ProjectDetailPageProps {
 
 export function ProjectDetailPage({ project, mergeDestination, language, onBack }: ProjectDetailPageProps) {
   const isAr = language === 'ar';
-  const fullLandingScreenshot = getFullLandingScreenshot(project, language);
+  const fullLandingScreenshot = getFullLandingScreenshot(project);
 
   return (
     <main
@@ -62,7 +62,7 @@ export function ProjectDetailPage({ project, mergeDestination, language, onBack 
         <MergedProjectNotice project={project} destination={mergeDestination} language={language} />
 
         <figure className="space-y-2">
-          <img src={getProjectScreenshot(project, language)} alt={project.title[language]}
+          <img src={project.imageSrc} alt={project.title[language]}
             className="aspect-[16/10] w-full border-2 border-[#D4AF37]/50 bg-[#1A1A1A] object-contain" />
           {fullLandingScreenshot && (
             <figcaption>

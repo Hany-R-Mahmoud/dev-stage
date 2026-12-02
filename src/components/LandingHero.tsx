@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import { FEATURED_PROJECT_SLUGS, getProjectScreenshot } from '../data/featuredProjects';
+import { FEATURED_PROJECT_SLUGS } from '../data/featuredProjects';
 import type { Language, Project } from '../types';
 import type { CategoryGroup } from '../lib/projectDirectory';
 import { sitePath, type ShowroomRoute } from '../lib/showroomNavigation';
@@ -36,7 +36,7 @@ export function LandingHero({ language, groups, projects, onNavigate }: {
     return [{
       id: project.slug,
       title: project.title[language],
-      imageSrc: getProjectScreenshot(project, language),
+      imageSrc: project.imageSrc,
       imageAlt: project.title[language],
       description: isMap
         ? (isAr ? 'لف الكرة الأرضية وخمّن مكان البلد.' : 'Spin the globe and guess where the country is.')
