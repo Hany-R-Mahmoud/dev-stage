@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { FEATURED_PROJECT_SLUGS, MAP_CRACK_LANDING_SCREENSHOTS, SHOWROOM_PROJECTS, getFullLandingScreenshot, withFeaturedScreenshots } from '../src/data/featuredProjects';
 import { getProjectDirectory } from '../src/lib/projectDirectory';
-import { navigationEntry, navigationPosition, openCategory, readSiteRoute, sitePath } from '../src/lib/showroomNavigation';
+import { featuredCardId, navigationEntriesFor, navigationEntry, navigationPosition, openCategory, readSiteRoute, sitePath } from '../src/lib/showroomNavigation';
 
 const { active, categoryGroups, representatives } = getProjectDirectory(withFeaturedScreenshots(SHOWROOM_PROJECTS));
 const games = categoryGroups.find(group => group.category.id === 'games')!;
@@ -51,5 +51,24 @@ const saved = structuredClone({ ...entry, sections: { open: [...entry.sections.o
 assert.deepEqual(navigationPosition(direct, saved, true), { scroll: 1248, focusId });
 assert.deepEqual(openCategory(saved.sections, 'learning'), { open: ['games', 'learning'], full: ['games'] });
 assert.deepEqual(saved.sections, { open: ['games'], full: ['games'] });
+
+for (const language of ['en', 'ar']) {
+  const landing = readSiteRoute(`/${language}/`);
+  const detail = readSiteRoute(`/${language}/projects/harness-atlas`);
+  const transition = navigationEntriesFor(landing, detail, navigationEntry(landing), 112);
+  assert.equal(transition.nextEntry.fromFeatured, true);
+  assert.equal(transition.nextEntry.fromShowroom, false);
+  assert.equal(transition.saved.featuredSlug, 'harness-atlas');
+  assert.deepEqual(navigationPosition(landing, structuredClone(transition.saved), true), {
+    scroll: 112, focusId: featuredCardId('harness-atlas'),
+  });
+  assert.equal(navigationEntry(detail).fromFeatured, undefined, 'direct links are not marked as featured visits');
+  const showroom = readSiteRoute(`/${language}/showroom`, '?category=games');
+  const fromGallery = navigationEntriesFor(showroom, detail, navigationEntry(showroom), 1248, focusId);
+  assert.equal(fromGallery.nextEntry.fromShowroom, true);
+  assert.equal(fromGallery.nextEntry.fromFeatured, undefined);
+  assert.equal(fromGallery.saved.featuredSlug, undefined);
+  assert.deepEqual(navigationPosition(showroom, fromGallery.saved, true), { scroll: 1248, focusId });
+}
 
 console.log('PASS: featured screenshots, category and project deep links, localized search, preview defaults, and Back restoration');

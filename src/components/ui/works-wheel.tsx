@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight } from 'lucide-react';
+import { featuredCardId } from '../../lib/showroomNavigation';
 import type { Language } from '../../types';
 
 export type WorksWheelItem = {
@@ -29,7 +30,6 @@ const DRAG_UNITS = 420;
 const SETTLE = 140;
 const EASE = .12;
 const CULL = 1.6;
-const initialSelection = { index: 0, open: false };
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const radians = (degrees: number) => degrees * Math.PI / 180;
@@ -41,10 +41,11 @@ function place(ringDeg: number, drumDeg: number, ringR: number, drumR: number, b
     ` rotateX(${mix * drumDeg}deg) translateZ(${mix * drumR}px)`;
 }
 
-export function WorksWheel({ items, language, showroomHref, onNavigate }: {
+export function WorksWheel({ items, language, showroomHref, onNavigate, initialProjectSlug }: {
   items: WorksWheelItem[];
   language: Language;
   showroomHref: string;
+  initialProjectSlug?: string;
   onNavigate: (event: MouseEvent<HTMLAnchorElement>, href: string) => void;
 }) {
   const stage = useRef<HTMLDivElement>(null);
@@ -52,14 +53,18 @@ export function WorksWheel({ items, language, showroomHref, onNavigate }: {
   const label = useRef<HTMLHeadingElement>(null);
   const caption = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLAnchorElement | null)[]>([]);
-  const turn = useRef(0);
-  const target = useRef(0);
+  const [selection, setSelection] = useState(() => {
+    const index = items.findIndex(item => item.id === initialProjectSlug);
+    return { index: Math.max(0, index), open: index >= 0 };
+  });
+  const initialPosition = selection.open ? selection.index + 1 : 0;
+  const turn = useRef(initialPosition);
+  const target = useRef(initialPosition);
   const start = useRef(0);
   const requestDraw = useRef<(() => void) | null>(null);
   const drag = useRef<{ x: number; y: number; from: number } | null>(null);
   const dragged = useRef(false);
-  const displayed = useRef(initialSelection);
-  const [selection, setSelection] = useState(initialSelection);
+  const displayed = useRef(selection);
   const isAr = language === 'ar';
   const direction = isAr ? -1 : 1;
   const count = items.length;
@@ -121,7 +126,7 @@ export function WorksWheel({ items, language, showroomHref, onNavigate }: {
       const mobile = window.matchMedia('(max-width: 700px)').matches;
       const firstPosition = mobile ? 1 : 0;
       if (start.current !== firstPosition) {
-        if (target.current <= 1) turn.current = target.current = firstPosition;
+        if (target.current <= 1 && !displayed.current.open) turn.current = target.current = firstPosition;
         start.current = firstPosition;
       }
       cardW = Math.min(height * CARD_H * CARD_RATIO, width * (mobile ? .67 : CARD_MAX_W));
@@ -215,7 +220,7 @@ export function WorksWheel({ items, language, showroomHref, onNavigate }: {
         <div ref={wheel} className="works-wheel__deck">
           {items.map((item, index) => {
             const inactive = selection.open && Math.abs(index - selection.index) > 1;
-            return <a key={item.id} id={`wheel-project-${item.id}`}
+            return <a key={item.id} id={featuredCardId(item.id)}
               className="works-wheel__card" href={item.href} draggable={false}
               ref={node => { cards.current[index] = node; }}
               aria-label={isAr ? `تفاصيل ${item.title}` : `${item.title} details`}

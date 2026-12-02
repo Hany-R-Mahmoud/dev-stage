@@ -14,10 +14,11 @@ function productUrl(value?: string) {
   } catch { return undefined; }
 }
 
-export function LandingHero({ language, groups, projects, onNavigate }: {
+export function LandingHero({ language, groups, projects, onNavigate, initialProjectSlug }: {
   language: Language;
   groups: CategoryGroup[];
   projects: Project[];
+  initialProjectSlug?: string;
   onNavigate: (event: MouseEvent<HTMLAnchorElement>, href: string) => void;
 }) {
   const isAr = language === 'ar';
@@ -55,7 +56,7 @@ export function LandingHero({ language, groups, projects, onNavigate }: {
   });
   return (
     <main className="landing-hero">
-      <WorksWheel items={items} language={language} showroomHref={showroomHref} onNavigate={onNavigate} />
+      <WorksWheel items={items} language={language} showroomHref={showroomHref} onNavigate={onNavigate} initialProjectSlug={initialProjectSlug} />
     </main>
   );
 }
