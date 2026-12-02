@@ -68,7 +68,9 @@ export function ProjectDetailPage({ project, mergeDestination, language, onBack 
             <figcaption>
               <a href={fullLandingScreenshot} target="_blank" rel="noreferrer"
                 className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
-                {isAr ? 'عرض لقطة الصفحة الرئيسية كاملة' : 'View the full landing page screenshot'}
+                {project.nativePreview
+                  ? (isAr ? 'عرض لقطة التطبيق كاملة' : 'View the full app screenshot')
+                  : (isAr ? 'عرض لقطة الصفحة الرئيسية كاملة' : 'View the full landing page screenshot')}
               </a>
             </figcaption>
           )}

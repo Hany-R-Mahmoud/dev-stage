@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { PORTFOLIO_PROJECTS } from '../src/data/portfolioData';
+import { SHOWROOM_PROJECTS } from '../src/data/featuredProjects';
 import { getProjectDirectory } from '../src/lib/projectDirectory';
 
 const siteUrl = (process.env.SITE_URL ?? process.env.VITE_SITE_URL ?? 'https://dev2stage.vercel.app')
@@ -12,7 +12,7 @@ if (!siteUrl || !/^https?:\/\/[^\s/]+/.test(siteUrl)) {
 }
 
 const publicDirectory = join(process.cwd(), 'public');
-const projectUrls = getProjectDirectory(PORTFOLIO_PROJECTS).sitemap
+const projectUrls = getProjectDirectory(SHOWROOM_PROJECTS).sitemap
   .flatMap((project) => [`/en/projects/${project.slug}`, `/ar/projects/${project.slug}`]);
 const urls = ['/', '/en/', '/ar/', '/en/showroom', '/ar/showroom', ...projectUrls];
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

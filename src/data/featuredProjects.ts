@@ -1,4 +1,30 @@
 import type { Project } from '../types';
+import { PORTFOLIO_PROJECTS } from './portfolioData';
+
+const dawak: Project = {
+  id: 'apexyard-dawak',
+  slug: 'dawak',
+  title: { en: 'Dawak', ar: 'دواك' },
+  description: {
+    en: 'An Arabic Android app for medication reminders.',
+    ar: 'تطبيق أندرويد بالعربية للتذكير بمواعيد الدواء.',
+  },
+  meta: { en: 'Android · Kotlin · Jetpack Compose', ar: 'أندرويد · كوتلن · جيت باك كومبوز' },
+  category: 'Android',
+  primaryCategoryId: 'health',
+  client: { en: 'Independent', ar: 'مشروع مستقل' },
+  role: { en: 'Founder & Builder', ar: 'المؤسس والمطور' },
+  year: '2026',
+  nativePreview: true,
+  imageSrc: '/projects/dawak/showroom-2026-12.webp',
+  galleryImages: [],
+  contentMDX: { en: '', ar: '' },
+  isPublished: true,
+  featured: true,
+  tags: ['Android', 'Kotlin', 'Jetpack Compose'],
+};
+
+export const SHOWROOM_PROJECTS = [...PORTFOLIO_PROJECTS, dawak];
 
 export const FEATURED_PROJECT_SLUGS = [
   'map-crack',
@@ -15,12 +41,23 @@ export const FEATURED_PROJECT_SLUGS = [
   'arabity',
   'mahfazzti',
   'qahwa',
+  'fihrist',
+  'dev-hq',
+  'al-rawi',
+  'bikheer',
+  'dawak',
+  'skills-agency',
+  'masar-ci',
+  'mohtaway',
+  'badel-el-harf',
 ] as const;
 
 const featuredSlugs = new Set<string>(FEATURED_PROJECT_SLUGS);
 const longLandingSlugs = new Set<string>([
   'yalla-nakol', 'new-etamini', 'yahya', 'minarets_of_cairo', 'js2next', 'wajba',
   'harness-atlas', 'al-dukkan', 'arabity', 'mahfazzti', 'qahwa',
+  'fihrist', 'dev-hq', 'al-rawi', 'bikheer', 'skills-agency', 'masar-ci', 'mohtaway',
+  'badel-el-harf',
 ]);
 
 export const MAP_CRACK_LANDING_SCREENSHOTS = {

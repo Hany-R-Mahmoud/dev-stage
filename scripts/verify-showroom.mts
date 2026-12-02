@@ -1,22 +1,26 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { FEATURED_PROJECT_SLUGS, MAP_CRACK_LANDING_SCREENSHOTS, getFullLandingScreenshot, withFeaturedScreenshots } from '../src/data/featuredProjects';
-import { PORTFOLIO_PROJECTS } from '../src/data/portfolioData';
+import { FEATURED_PROJECT_SLUGS, MAP_CRACK_LANDING_SCREENSHOTS, SHOWROOM_PROJECTS, getFullLandingScreenshot, withFeaturedScreenshots } from '../src/data/featuredProjects';
 import { getProjectDirectory } from '../src/lib/projectDirectory';
 import { navigationEntry, navigationPosition, openCategory, readSiteRoute, sitePath } from '../src/lib/showroomNavigation';
 
-const { active, categoryGroups, representatives } = getProjectDirectory(withFeaturedScreenshots(PORTFOLIO_PROJECTS));
+const { active, categoryGroups, representatives } = getProjectDirectory(withFeaturedScreenshots(SHOWROOM_PROJECTS));
 const games = categoryGroups.find(group => group.category.id === 'games')!;
 assert.equal(representatives.find(item => item.category.id === 'games')?.project.slug, 'map-crack');
 
-assert.equal(new Set(FEATURED_PROJECT_SLUGS).size, 14);
+assert.equal(new Set(FEATURED_PROJECT_SLUGS).size, 23);
 assert.equal(FEATURED_PROJECT_SLUGS[0], 'map-crack');
 for (const slug of FEATURED_PROJECT_SLUGS) {
-  const original = PORTFOLIO_PROJECTS.find(project => project.slug === slug);
+  const original = SHOWROOM_PROJECTS.find(project => project.slug === slug);
   const featured = active.find(project => project.slug === slug);
   assert.ok(original && featured, `${slug} is an active project`);
-  assert.notEqual(featured.imageSrc, original.imageSrc, `${slug} has a new cover`);
-  assert.deepEqual(featured.galleryImages, [...new Set([original.imageSrc, ...original.galleryImages])]);
+  if (slug === 'dawak') {
+    assert.equal(featured.nativePreview, true);
+    assert.equal(featured.liveUrl, undefined);
+  } else {
+    assert.notEqual(featured.imageSrc, original.imageSrc, `${slug} has a new cover`);
+    assert.deepEqual(featured.galleryImages, [...new Set([original.imageSrc, ...original.galleryImages])]);
+  }
   assert.ok(existsSync(new URL(`../public${featured.imageSrc}`, import.meta.url)), `Missing cover for ${slug}`);
   const fullPath = getFullLandingScreenshot(featured);
   assert.ok(fullPath && existsSync(new URL(`../public${fullPath}`, import.meta.url)), `Missing full screenshot for ${slug}`);
