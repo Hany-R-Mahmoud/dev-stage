@@ -38,7 +38,7 @@ export default function App() {
   const about = route.page === 'showroom' && route.about;
   const showroom = route.page === 'showroom' ? route : undefined;
   const aboutHref = showroom ? sitePath({ ...showroom, about: true }) : undefined;
-  const title = isAr ? 'ديف ستيج — أفكار تقدر تجرّبها' : 'Dev Stage — Ideas you can try';
+  const title = isAr ? 'ديف ستيج — أعمال ٢٠٢٦' : 'Dev Stage — Works ’26';
   const description = isAr
     ? 'ألعاب وأدوات وتطبيقات للحياة اليومية، في معرض واحد.'
     : 'Games, tools, and everyday apps in one showroom.';

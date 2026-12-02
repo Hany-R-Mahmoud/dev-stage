@@ -11,11 +11,10 @@ export function MergedProjectsSection({ groups, language, onOpenDetails }: Props
     if (typeof window === 'undefined') return false;
     try { return window.sessionStorage.getItem('devstage-merged-open-v2') === '1'; } catch { return false; }
   });
-  const toggle = () => setExpanded(current => {
-    const next = !current;
-    try { window.sessionStorage.setItem('devstage-merged-open-v2',next?'1':'0'); } catch { /* optional storage */ }
-    return next;
-  });
+  React.useEffect(() => {
+    try { window.sessionStorage.setItem('devstage-merged-open-v2', expanded ? '1' : '0'); } catch { /* optional storage */ }
+  }, [expanded]);
+  const toggle = () => setExpanded(current => !current);
   if (!groups.length) return null;
   const donorTotal = groups.reduce((sum,group)=>sum+group.donors.length,0);
   const isAr = language === 'ar';

@@ -93,7 +93,7 @@ The project uses a mixed strategy: tonal shifts and fine borders define interfac
 ## 9. Landing, showroom, and archive
 
 - Visitors browse ten **use-case/domain** groups rather than technology platforms. The old technical `Web/Mobile/Tools` field remains legacy metadata only.
-- The landing puts Map-Crack's gameplay at the center of a wheel. The surrounding covers start in a ring and turn into a vertical stack when the visitor uses the wheel. The warm background and first-screen project and showroom actions hold their positions as the wheel changes.
+- The landing is a full-screen wheel. At rest, real project covers form a ring around the title. Turning the wheel opens a vertical drum and brings Map-Crack to the front. The project index and showroom entry stay visible as the featured project changes.
 - Each category uses one full-width disclosure button with a bilingual name, count, and project thumbnails. Expanded rows preview up to six cards. Visitors can show all projects in that category without expanding other rows.
 - The accordion uses native buttons with `aria-expanded`, `aria-controls`, and a visible focus ring. Closed panels have no focusable content.
 - The final merged archive is an independent, initially collapsed disclosure. Original donor detail routes remain.

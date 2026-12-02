@@ -14,7 +14,7 @@ function currentEntry(route: SiteRoute): NavigationEntry {
 export function useSiteNavigation() {
   const [route, setRoute] = useState(currentRoute);
   const [entry, setEntry] = useState(() => currentEntry(route));
-  const pending = useRef<NavigationPosition | null>(navigationPosition(route, entry, false));
+  const pending = useRef<NavigationPosition | null | undefined>(undefined);
 
   useEffect(() => {
     const original = window.history.scrollRestoration;
@@ -34,7 +34,7 @@ export function useSiteNavigation() {
   }, []);
 
   useLayoutEffect(() => {
-    const position = pending.current;
+    const position = pending.current === undefined ? navigationPosition(route, entry, false) : pending.current;
     if (!position) return;
     const frame = window.requestAnimationFrame(() => {
       pending.current = null;

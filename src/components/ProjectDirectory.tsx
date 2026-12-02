@@ -36,7 +36,9 @@ export function ProjectDirectory({
   const format = (count: number) => count.toLocaleString(isAr ? 'ar-EG' : 'en');
   const selected = groups.find(group => group.category.id === category);
   const visibleGroups = selected ? [selected] : groups;
-  const visibleIds = visibleGroups.map(group => group.category.id);
+  const visibleIds = new Set(visibleGroups.map(group => group.category.id));
+  const openIds = new Set(sections.open);
+  const fullIds = new Set(sections.full);
   const searchTerm = normalizeSearch(query);
   const currentTotal = visibleGroups.reduce((sum, group) => sum + group.projects.length, 0);
   const matches = searchTerm
@@ -50,15 +52,15 @@ export function ProjectDirectory({
     : [];
 
   function toggleCategory(id: ProjectCategoryId) {
-    const open = sections.open.includes(id) ? sections.open.filter(openId => openId !== id) : [...sections.open, id];
+    const open = openIds.has(id) ? sections.open.filter(openId => openId !== id) : [...sections.open, id];
     onSectionsChange({ ...sections, open });
   }
 
   function setAll(expanded: boolean) {
-    const hiddenOpen = sections.open.filter(id => !visibleIds.includes(id));
+    const hiddenOpen = sections.open.filter(id => !visibleIds.has(id));
     onSectionsChange({
       open: expanded ? [...hiddenOpen, ...visibleIds] : hiddenOpen,
-      full: sections.full.filter(id => !visibleIds.includes(id)),
+      full: sections.full.filter(id => !visibleIds.has(id)),
     });
   }
 
@@ -152,8 +154,8 @@ export function ProjectDirectory({
         <div className="space-y-3">
           {visibleGroups.map(group => {
             const { id, title } = group.category;
-            const open = sections.open.includes(id);
-            const full = sections.full.includes(id);
+            const open = openIds.has(id);
+            const full = fullIds.has(id);
             const panelId = `category-panel-${id}`;
             const total = group.projects.length;
             const thumbnails = group.projects.filter(hasRealProjectImage).slice(0, 3);

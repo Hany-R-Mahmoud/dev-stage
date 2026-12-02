@@ -1,5 +1,4 @@
 import type { MouseEvent } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { Language } from '../types';
 import { hasRealProjectImage, type CategoryGroup, type getProjectDirectory } from '../lib/projectDirectory';
 import { sitePath, type ShowroomRoute } from '../lib/showroomNavigation';
@@ -62,22 +61,9 @@ export function LandingHero({ language, groups, representatives, onNavigate }: {
   });
   const first = items.findIndex(item => item.id === 'map-crack');
   const slides = first > 0 ? [items[first], ...items.slice(0, first), ...items.slice(first + 1)] : items;
-  const Forward = isAr ? ArrowLeft : ArrowRight;
-
   return (
     <main className="landing-hero">
-      <div className="landing-hero__inner">
-        <div className="landing-hero__intro">
-          <h1 id="page-heading" tabIndex={-1}>
-            {isAr ? 'أفكار تقدر تجرّبها.' : 'Ideas you can try.'}
-          </h1>
-          <p>{isAr ? 'ألعاب وأدوات وتطبيقات للحياة اليومية، في معرض واحد.' : 'Games, tools, and everyday apps in one showroom.'}</p>
-          <a id="enter-showroom" className="landing-hero__enter" href={showroomHref} onClick={event => onNavigate(event, showroomHref)}>
-            {isAr ? 'ادخل المعرض' : 'Enter the showroom'}<Forward size={18} aria-hidden="true" />
-          </a>
-        </div>
-        <WorksWheel items={slides} language={language} onNavigate={onNavigate} />
-      </div>
+      <WorksWheel items={slides} language={language} showroomHref={showroomHref} onNavigate={onNavigate} />
     </main>
   );
 }

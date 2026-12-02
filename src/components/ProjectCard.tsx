@@ -9,12 +9,12 @@ export function ProjectCard({ project, language, onOpenDetails }: Props) {
   const isAr = language === 'ar';
   const category = project.primaryCategoryId ? CATEGORY_BY_ID[project.primaryCategoryId] : undefined;
   return (
-    <article className="group relative flex w-full flex-col overflow-hidden border border-[#1A1A1A]/20 bg-[#F9F8F6] text-left transition-all duration-300 hover:border-[#D4AF37] hover:shadow-xl dark:border-white/20 dark:bg-[#141312] dark:hover:border-[#D4AF37] rtl:text-right">
+    <article className="group relative flex w-full flex-col overflow-hidden border border-[#1A1A1A]/20 bg-[#F9F8F6] text-left transition-[border-color,box-shadow] duration-300 hover:border-[#D4AF37] hover:shadow-xl motion-reduce:transition-none dark:border-white/20 dark:bg-[#141312] dark:hover:border-[#D4AF37] rtl:text-right">
       <button type="button" id={`project-card-${project.slug}`} onClick={event => onOpenDetails(project, event.currentTarget.id)}
         className="flex w-full flex-1 flex-col space-y-4 p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D4AF37] rtl:text-right">
         <div className="relative aspect-[16/10] overflow-hidden border border-[#1A1A1A]/20 bg-[#1A1A1A] dark:border-white/20">
           <img src={project.imageSrc} alt={project.title[language]} loading="lazy"
-            className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"/>
+            className="h-full w-full object-contain transition-transform duration-500 motion-safe:group-hover:scale-105 motion-reduce:transition-none"/>
           {category && <span className="absolute top-2.5 end-2.5 border border-[#D4AF37]/40 bg-[#1A1A1A]/90 px-2.5 py-1 text-[10px] font-medium text-[#F4F2ED]">{category.title[language]}</span>}
         </div>
         <div className="space-y-2">
