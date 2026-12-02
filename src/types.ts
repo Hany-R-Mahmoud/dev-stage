@@ -35,6 +35,7 @@ export interface Project {
   role: BilingualText;
   year: string;
   liveUrl?: string;
+  nativePreview?: true;
   logoSrc?: string;
   imageSrc: string;
   galleryImages: string[];

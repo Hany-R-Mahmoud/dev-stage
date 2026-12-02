@@ -4,18 +4,17 @@ import type { Language, Project } from '../types';
 import type { MergedGroup } from '../lib/projectDirectory';
 import { ProjectLogo } from './ProjectLogo';
 
-type Props = { groups: MergedGroup[]; language: Language; onOpenDetails: (project: Project) => void };
+type Props = { groups: MergedGroup[]; language: Language; onOpenDetails: (project: Project, focusId?: string) => void };
 
 export function MergedProjectsSection({ groups, language, onOpenDetails }: Props) {
   const [expanded,setExpanded] = React.useState(() => {
     if (typeof window === 'undefined') return false;
     try { return window.sessionStorage.getItem('devstage-merged-open-v2') === '1'; } catch { return false; }
   });
-  const toggle = () => setExpanded(current => {
-    const next = !current;
-    try { window.sessionStorage.setItem('devstage-merged-open-v2',next?'1':'0'); } catch { /* optional storage */ }
-    return next;
-  });
+  React.useEffect(() => {
+    try { window.sessionStorage.setItem('devstage-merged-open-v2', expanded ? '1' : '0'); } catch { /* optional storage */ }
+  }, [expanded]);
+  const toggle = () => setExpanded(current => !current);
   if (!groups.length) return null;
   const donorTotal = groups.reduce((sum,group)=>sum+group.donors.length,0);
   const isAr = language === 'ar';
@@ -38,7 +37,7 @@ export function MergedProjectsSection({ groups, language, onOpenDetails }: Props
           <div className="flex flex-wrap items-center justify-between gap-4 border-s-2 border-[#D4AF37] ps-4">
             <h3 className="font-serif-luxury text-xl font-semibold sm:text-2xl">{isAr ? 'تم دمجها داخل: ' : 'Merged into: '}{destination.title[language]}</h3>
             <div className="flex flex-wrap items-center gap-4 text-sm">
-              <button type="button" onClick={() => onOpenDetails(destination)} className="min-h-11 font-semibold underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]">{isAr ? 'تفاصيل المشروع الموحد' : 'Unified project details'}</button>
+              <button type="button" id={`merged-destination-${destination.slug}`} onClick={event => onOpenDetails(destination, event.currentTarget.id)} className="min-h-11 font-semibold underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]">{isAr ? 'تفاصيل المشروع الموحد' : 'Unified project details'}</button>
               {destination.liveUrl && <a href={destination.liveUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-semibold text-[#A88620] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]">{isAr ? 'افتح المشروع الموحد' : 'Open unified project'} ↗</a>}
             </div>
           </div>
@@ -46,7 +45,7 @@ export function MergedProjectsSection({ groups, language, onOpenDetails }: Props
             {donors.map(project => {
               const primary = project.mergedInto?.toolUrl || destination.liveUrl;
               return <article key={project.id} className="overflow-hidden border border-[#1A1A1A]/20 bg-[#F9F8F6] dark:border-white/20 dark:bg-[#141312]">
-                <button type="button" onClick={() => onOpenDetails(project)} className="block w-full space-y-3 p-4 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D4AF37]">
+                <button type="button" id={`merged-project-${project.slug}`} onClick={event => onOpenDetails(project, event.currentTarget.id)} className="block w-full space-y-3 p-4 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D4AF37]">
                   <div className="aspect-[16/10] overflow-hidden bg-[#1A1A1A]"><img src={project.imageSrc} alt={project.title[language]} loading="lazy" className="h-full w-full object-contain"/></div>
                   <span className="inline-block border border-[#D4AF37]/50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#A88620] dark:text-[#D4AF37]">{isAr ? 'تم الدمج' : 'Merged'}</span>
                   <div className="flex items-center gap-3"><ProjectLogo name={project.title[language]} logoSrc={project.logoSrc} className="h-9 w-9"/><h4 className="font-serif-luxury text-xl font-bold">{project.title[language]}</h4></div>

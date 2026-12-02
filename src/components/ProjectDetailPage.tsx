@@ -1,4 +1,5 @@
 import React from 'react';
+import { getFullLandingScreenshot } from '../data/featuredProjects';
 import type { Language, Project } from '../types';
 import { ProjectLogo } from './ProjectLogo';
 import { VisitorCounter } from './VisitorCounter';
@@ -14,44 +15,30 @@ interface ProjectDetailPageProps {
 
 export function ProjectDetailPage({ project, mergeDestination, language, onBack }: ProjectDetailPageProps) {
   const isAr = language === 'ar';
+  const fullLandingScreenshot = getFullLandingScreenshot(project);
 
   return (
     <main
-      className="project-detail-screen fixed inset-0 z-40 overflow-y-auto overscroll-contain pb-28 pt-[env(safe-area-inset-top)] md:static md:mx-auto md:max-w-[1120px] md:overflow-visible md:bg-transparent md:px-6 md:py-10 md:pt-10 lg:px-16 lg:py-16"
+      className="project-detail-screen relative z-10 mx-auto max-w-[1120px] bg-transparent px-4 py-6 md:px-6 md:py-10 lg:px-16 lg:py-12"
       dir={isAr ? 'rtl' : 'ltr'}
     >
-      <header className="project-detail-screen__header sticky top-0 z-10 flex min-h-16 items-center border-b px-4 md:hidden">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex min-h-11 shrink-0 items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[var(--project-detail-muted)] transition-colors hover:text-[var(--project-detail-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--project-detail-accent)]"
-          aria-label={isAr ? 'العودة إلى المعرض' : 'Back to portfolio'}
-        >
-          <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-          <span>{isAr ? 'رجوع' : 'Back'}</span>
-        </button>
-        <h1 className="pointer-events-none absolute inset-x-16 truncate text-center text-sm font-bold text-[var(--project-detail-fg)]">
-          {project.title[language]}
-        </h1>
-      </header>
-
       <button
         type="button"
         onClick={onBack}
-        className="hidden min-h-11 items-center gap-2 border border-[#1A1A1A]/20 px-4 py-2 text-xs font-mono uppercase tracking-widest text-[#6C6863] transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] dark:border-white/20 dark:text-[#A39E98] md:inline-flex"
+        className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[#1A1A1A]/20 px-3 py-2 text-sm font-bold transition-colors hover:border-[#86651d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#86651d] dark:border-white/20 dark:focus-visible:outline-[#D4AF37]"
       >
         <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-        {isAr ? 'العودة إلى المعرض' : 'Back to portfolio'}
+        {isAr ? 'الرجوع للمعرض' : 'Back to the showroom'}
       </button>
 
-      <article className="mt-5 space-y-8 px-4 md:mt-8 md:px-0">
+      <article className="mt-5 space-y-8 md:mt-8">
         <header className="space-y-4 border-b border-[#1A1A1A]/15 dark:border-white/15 pb-8">
           <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#D4AF37]">{project.meta[language]}</p>
           <div className="flex items-center gap-4">
             <ProjectLogo name={project.title[language]} logoSrc={project.logoSrc} className="h-12 w-12 sm:h-14 sm:w-14" />
-            <h2 className="hidden font-serif-luxury text-3xl font-bold leading-tight text-[#1A1A1A] dark:text-[#F4F2ED] sm:text-5xl md:block md:text-6xl">
+            <h1 id="page-heading" tabIndex={-1} className="min-w-0 wrap-anywhere text-3xl font-extrabold leading-tight sm:text-5xl md:text-6xl">
               {project.title[language]}
-            </h2>
+            </h1>
           </div>
           <p className="max-w-3xl text-lg leading-relaxed text-[#6C6863] dark:text-[#A39E98]">{project.description[language]}</p>
           <VisitorCounter language={language} projectSlug={project.slug} />
@@ -74,8 +61,19 @@ export function ProjectDetailPage({ project, mergeDestination, language, onBack 
 
         <MergedProjectNotice project={project} destination={mergeDestination} language={language} />
 
-        <figure className="aspect-[16/10] overflow-hidden border-2 border-[#D4AF37]/50 bg-[#1A1A1A]">
-          <img src={project.imageSrc} alt={project.title[language]} className="h-full w-full object-contain" />
+        <figure className="space-y-2">
+          <img src={project.imageSrc} alt={project.title[language]}
+            className="aspect-[16/10] w-full border-2 border-[#D4AF37]/50 bg-[#1A1A1A] object-contain" />
+          {fullLandingScreenshot && (
+            <figcaption>
+              <a href={fullLandingScreenshot} target="_blank" rel="noreferrer"
+                className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+                {project.nativePreview
+                  ? (isAr ? 'عرض لقطة التطبيق كاملة' : 'View the full app screenshot')
+                  : (isAr ? 'عرض لقطة الصفحة الرئيسية كاملة' : 'View the full landing page screenshot')}
+              </a>
+            </figcaption>
+          )}
         </figure>
 
         {project.galleryImages.length > 0 && (

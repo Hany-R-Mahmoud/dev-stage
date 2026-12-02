@@ -6,7 +6,7 @@ export type MergedGroup = Readonly<{ destination: Project; donors: Project[] }>;
 export const hasRealProjectImage = (project: Project): boolean =>
   Boolean(project.imageSrc && !project.imageSrc.startsWith('data:image/svg+xml'));
 export const visibilityOf = (project: Project) => project.portfolioVisibility ?? 'listed';
-export const hasActiveDetails = (project: Project) => Boolean(project.isPublished && hasRealProjectImage(project) && project.liveUrl && project.primaryCategoryId);
+export const hasActiveDetails = (project: Project) => Boolean(project.isPublished && hasRealProjectImage(project) && (project.liveUrl || project.nativePreview) && project.primaryCategoryId);
 export const hasMergedDetails = (project: Project) => Boolean(project.isPublished && hasRealProjectImage(project) && project.mergedInto && project.primaryCategoryId);
 const slugCompare = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
 const ranking = (a: Project, b: Project) =>

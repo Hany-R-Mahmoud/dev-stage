@@ -8,13 +8,14 @@
     "sync:portfolio": "tsx scripts/sync-portfolio-data.mjs",
     "seo:generate": "tsx scripts/generate-sitemap.ts",
     "build:seo": "npm run seo:generate && npm run build",
-    "build": "npm run verify:directory && npm run verify:merged && npm run lint && npm run seo:generate && vite build",
+    "build": "npm run verify:directory && npm run verify:merged && npm run verify:showroom && npm run lint && npm run seo:generate && vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "doctor": "npx react-doctor@latest",
     "verify:merged": "tsx scripts/verify-merged-projects.mjs",
-    "verify:directory": "tsx scripts/verify-directory.mts"
+    "verify:directory": "tsx scripts/verify-directory.mts",
+    "verify:showroom": "tsx scripts/verify-showroom.mts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
