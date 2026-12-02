@@ -1,5 +1,6 @@
 import type { MouseEvent } from 'react';
 import { FEATURED_PROJECT_SLUGS } from '../data/featuredProjects';
+import { getShowcaseAction } from '../data/showcaseCopy';
 import type { Language, Project } from '../types';
 import type { CategoryGroup } from '../lib/projectDirectory';
 import { sitePath, type ShowroomRoute } from '../lib/showroomNavigation';
@@ -30,7 +31,6 @@ export function LandingHero({ language, groups, projects, onNavigate, initialPro
     if (!project || !group) return [];
 
     const { category } = group;
-    const isMap = project.slug === 'map-crack';
     const isGame = category.id === 'games';
     const liveUrl = productUrl(project.liveUrl);
     const count = group.projects.length.toLocaleString(isAr ? 'ar-EG' : 'en');
@@ -39,14 +39,12 @@ export function LandingHero({ language, groups, projects, onNavigate, initialPro
       title: project.title[language],
       imageSrc: project.imageSrc,
       imageAlt: project.title[language],
-      description: isMap
-        ? (isAr ? 'لف الكرة الأرضية وخمّن مكان البلد.' : 'Spin the globe and guess where the country is.')
-        : project.description[language],
+      description: project.description[language],
       href: sitePath({ page: 'project', language, slug: project.slug }),
       liveUrl,
-      actionLabel: liveUrl
+      actionLabel: getShowcaseAction(project, language) ?? (liveUrl
         ? (isAr ? (isGame ? 'جرّب اللعبة' : 'جرّب المشروع') : (isGame ? 'Play the game' : 'Try the project'))
-        : (isAr ? 'تفاصيل المشروع' : 'Project details'),
+        : (isAr ? 'تفاصيل المشروع' : 'Project details')),
       category: category.title[language],
       categoryHref: sitePath({ ...showroom, category: category.id }),
       categoryAction: isAr
