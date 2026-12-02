@@ -1,11 +1,28 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { FEATURED_PROJECT_SLUGS, getProjectScreenshot, withFeaturedScreenshots } from '../src/data/featuredProjects';
 import { PORTFOLIO_PROJECTS } from '../src/data/portfolioData';
 import { getProjectDirectory } from '../src/lib/projectDirectory';
 import { navigationEntry, navigationPosition, openCategory, readSiteRoute, sitePath } from '../src/lib/showroomNavigation';
 
-const { categoryGroups, representatives } = getProjectDirectory(PORTFOLIO_PROJECTS);
+const { active, categoryGroups, representatives } = getProjectDirectory(withFeaturedScreenshots(PORTFOLIO_PROJECTS));
 const games = categoryGroups.find(group => group.category.id === 'games')!;
 assert.equal(representatives.find(item => item.category.id === 'games')?.project.slug, 'map-crack');
+
+assert.equal(new Set(FEATURED_PROJECT_SLUGS).size, 14);
+assert.equal(FEATURED_PROJECT_SLUGS[0], 'map-crack');
+for (const slug of FEATURED_PROJECT_SLUGS) {
+  const original = PORTFOLIO_PROJECTS.find(project => project.slug === slug);
+  const featured = active.find(project => project.slug === slug);
+  assert.ok(original && featured, `${slug} is an active project`);
+  assert.notEqual(featured.imageSrc, original.imageSrc, `${slug} has a new cover`);
+  assert.deepEqual(featured.galleryImages, [...new Set([original.imageSrc, ...original.galleryImages])]);
+  for (const language of ['en', 'ar'] as const) {
+    const path = getProjectScreenshot(featured, language);
+    assert.ok(existsSync(new URL(`../public${path}`, import.meta.url)), `Missing ${path}`);
+    if (slug === 'map-crack' && language === 'ar') assert.notEqual(path, featured.imageSrc);
+  }
+}
 
 const direct = readSiteRoute('/ar/showroom', '?category=games');
 assert.deepEqual(direct, { page: 'showroom', language: 'ar', category: 'games', query: '', about: false });
@@ -32,4 +49,4 @@ assert.deepEqual(navigationPosition(direct, saved, true), { scroll: 1248, focusI
 assert.deepEqual(openCategory(saved.sections, 'learning'), { open: ['games', 'learning'], full: ['games'] });
 assert.deepEqual(saved.sections, { open: ['games'], full: ['games'] });
 
-console.log('PASS: category and project deep links, localized search, preview defaults, and Back restoration');
+console.log('PASS: featured screenshots, category and project deep links, localized search, preview defaults, and Back restoration');

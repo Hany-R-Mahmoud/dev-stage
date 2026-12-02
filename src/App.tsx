@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { withFeaturedScreenshots } from './data/featuredProjects';
 import { PORTFOLIO_PROJECTS, PORTFOLIO_PROFILE } from './data/portfolioData';
 import { LandingHero, LANDING_IMAGE, LANDING_IMAGE_AR } from './components/LandingHero';
 import { Navbar } from './components/Navbar';
@@ -16,7 +17,8 @@ import { toAbsoluteUrl, updateSeoMetadata } from './lib/seo';
 import type { Project } from './types';
 
 type Theme = 'light' | 'dark';
-const directory = getProjectDirectory(PORTFOLIO_PROJECTS);
+const projects = withFeaturedScreenshots(PORTFOLIO_PROJECTS);
+const directory = getProjectDirectory(projects);
 const themeKey = 'apexyard_theme_v1';
 const returnClass = 'inline-flex min-h-11 items-center gap-2 rounded-md px-2 text-sm font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#86651d] dark:focus-visible:outline-[#D4AF37]';
 
@@ -33,7 +35,7 @@ export default function App() {
   const [waveTarget, setWaveTarget] = useState<Theme | null>(null);
   const project = route.page === 'project' ? directory.routable.find(item => item.slug === route.slug) : undefined;
   const mergeDestination = project?.mergedInto
-    ? PORTFOLIO_PROJECTS.find(item => item.slug === project.mergedInto?.projectSlug)
+    ? projects.find(item => item.slug === project.mergedInto?.projectSlug)
     : undefined;
   const about = route.page === 'showroom' && route.about;
   const showroom = route.page === 'showroom' ? route : undefined;
@@ -141,7 +143,7 @@ export default function App() {
         aboutHref={about ? undefined : aboutHref} onNavigate={follow} />
 
       {route.page === 'landing' && (
-        <LandingHero language={language} groups={directory.categoryGroups} representatives={directory.representatives} onNavigate={follow} />
+        <LandingHero language={language} groups={directory.categoryGroups} projects={directory.active} onNavigate={follow} />
       )}
       {showroom && (
         <main className="relative z-10 mx-auto max-w-[1440px] space-y-10 px-4 py-8 sm:px-8 md:py-12 lg:px-16">

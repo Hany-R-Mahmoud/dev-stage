@@ -1,4 +1,5 @@
 import React from 'react';
+import { getProjectScreenshot } from '../data/featuredProjects';
 import type { Language, Project } from '../types';
 import { ProjectLogo } from './ProjectLogo';
 import { VisitorCounter } from './VisitorCounter';
@@ -60,7 +61,7 @@ export function ProjectDetailPage({ project, mergeDestination, language, onBack 
         <MergedProjectNotice project={project} destination={mergeDestination} language={language} />
 
         <figure className="aspect-[16/10] overflow-hidden border-2 border-[#D4AF37]/50 bg-[#1A1A1A]">
-          <img src={project.imageSrc} alt={project.title[language]} className="h-full w-full object-contain" />
+          <img src={getProjectScreenshot(project, language)} alt={project.title[language]} className="h-full w-full object-contain" />
         </figure>
 
         {project.galleryImages.length > 0 && (

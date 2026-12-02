@@ -1,6 +1,7 @@
 import type { MouseEvent } from 'react';
-import type { Language } from '../types';
-import { hasRealProjectImage, type CategoryGroup, type getProjectDirectory } from '../lib/projectDirectory';
+import { FEATURED_PROJECT_SLUGS, getProjectScreenshot } from '../data/featuredProjects';
+import type { Language, Project } from '../types';
+import type { CategoryGroup } from '../lib/projectDirectory';
 import { sitePath, type ShowroomRoute } from '../lib/showroomNavigation';
 import { WorksWheel, type WorksWheelItem } from './ui/works-wheel';
 import './landing-hero.css';
@@ -16,31 +17,29 @@ function productUrl(value?: string) {
   } catch { return undefined; }
 }
 
-export function LandingHero({ language, groups, representatives, onNavigate }: {
+export function LandingHero({ language, groups, projects, onNavigate }: {
   language: Language;
   groups: CategoryGroup[];
-  representatives: ReturnType<typeof getProjectDirectory>['representatives'];
+  projects: Project[];
   onNavigate: (event: MouseEvent<HTMLAnchorElement>, href: string) => void;
 }) {
   const isAr = language === 'ar';
   const showroom: ShowroomRoute = { page: 'showroom', language, category: null, query: '', about: false };
   const showroomHref = sitePath(showroom);
-  const items: WorksWheelItem[] = groups.flatMap(({ category, projects }) => {
-    const preferred = representatives.find(item => item.category.id === category.id)?.project;
-    const project = preferred && hasRealProjectImage(preferred) ? preferred : projects.find(hasRealProjectImage);
-    if (!project) return [];
+  const items: WorksWheelItem[] = FEATURED_PROJECT_SLUGS.flatMap(slug => {
+    const project = projects.find(item => item.slug === slug);
+    const group = groups.find(({ category }) => category.id === project?.primaryCategoryId);
+    if (!project || !group) return [];
+
+    const { category } = group;
     const isMap = project.slug === 'map-crack';
     const isGame = category.id === 'games';
     const liveUrl = productUrl(project.liveUrl);
-    const count = projects.length.toLocaleString(isAr ? 'ar-EG' : 'en');
-    const atlasImage = project.slug === 'harness-atlas'
-      ? project.galleryImages.find(path => path.endsWith('/map.webp'))
-      : undefined;
-    const image = isMap ? (isAr ? LANDING_IMAGE_AR : LANDING_IMAGE) : atlasImage ?? project.imageSrc;
+    const count = group.projects.length.toLocaleString(isAr ? 'ar-EG' : 'en');
     return [{
       id: project.slug,
       title: project.title[language],
-      imageSrc: image,
+      imageSrc: getProjectScreenshot(project, language),
       imageAlt: isMap
         ? (isAr ? 'مكان التخمين والإجابة على الكرة الأرضية داخل اللعبة' : 'A geography question and interactive globe in the game')
         : project.title[language],
@@ -59,11 +58,9 @@ export function LandingHero({ language, groups, representatives, onNavigate }: {
         : `${isGame ? 'All games' : 'Explore category'} (${count})`,
     }];
   });
-  const first = items.findIndex(item => item.id === 'map-crack');
-  const slides = first > 0 ? [items[first], ...items.slice(0, first), ...items.slice(first + 1)] : items;
   return (
     <main className="landing-hero">
-      <WorksWheel items={slides} language={language} showroomHref={showroomHref} onNavigate={onNavigate} />
+      <WorksWheel items={items} language={language} showroomHref={showroomHref} onNavigate={onNavigate} />
     </main>
   );
 }
