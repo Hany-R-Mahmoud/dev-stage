@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
-import { FEATURED_PROJECT_SLUGS, MAP_CRACK_LANDING_SCREENSHOTS, SHOWROOM_PROJECTS, getFullLandingScreenshot, withFeaturedScreenshots } from '../src/data/featuredProjects';
+import { existsSync, readFileSync } from 'node:fs';
+import { FEATURED_PROJECT_SLUGS, LANDING_COVERS, MAP_CRACK_LANDING_SCREENSHOTS, SHOWROOM_PROJECTS, getFullLandingScreenshot, withFeaturedScreenshots } from '../src/data/featuredProjects';
 import { getShowcaseAction } from '../src/data/showcaseCopy';
 import { getProjectDirectory } from '../src/lib/projectDirectory';
 import { featuredCardId, navigationEntriesFor, navigationEntry, navigationPosition, openCategory, readSiteRoute, sitePath } from '../src/lib/showroomNavigation';
@@ -20,12 +20,42 @@ for (const slug of FEATURED_PROJECT_SLUGS) {
     assert.equal(featured.liveUrl, undefined);
   } else {
     assert.notEqual(featured.imageSrc, original.imageSrc, `${slug} has a new cover`);
-    assert.deepEqual(featured.galleryImages, [...new Set([original.imageSrc, ...original.galleryImages])]);
+    const oldFeatured = slug === 'map-crack' ? MAP_CRACK_LANDING_SCREENSHOTS.ar : `/projects/${slug}/showroom-2026-12.webp`;
+    assert.deepEqual(featured.galleryImages,
+      [...new Set([oldFeatured, original.imageSrc, ...original.galleryImages])]
+        .filter(image => image && image !== featured.imageSrc));
   }
   assert.ok(existsSync(new URL(`../public${featured.imageSrc}`, import.meta.url)), `Missing cover for ${slug}`);
   const fullPath = getFullLandingScreenshot(featured);
   assert.ok(fullPath && existsSync(new URL(`../public${fullPath}`, import.meta.url)), `Missing full screenshot for ${slug}`);
-  if (slug === 'map-crack') assert.equal(featured.imageSrc, MAP_CRACK_LANDING_SCREENSHOTS.ar);
+  if (slug === 'map-crack') assert.equal(featured.imageSrc, LANDING_COVERS[slug] ?? MAP_CRACK_LANDING_SCREENSHOTS.ar);
+}
+
+// Approved covers must target an already routable portfolio entry. A cover
+// must not create a listing or turn a merged donor back into an active project.
+const originalDirectory = getProjectDirectory(SHOWROOM_PROJECTS);
+const { routable } = getProjectDirectory(withFeaturedScreenshots(SHOWROOM_PROJECTS));
+assert.deepEqual(routable.map(project => project.slug), originalDirectory.routable.map(project => project.slug));
+
+const coverPaths = new Set<string>();
+for (const [slug, cover] of Object.entries(LANDING_COVERS)) {
+  const original = originalDirectory.routable.find(project => project.slug === slug);
+  const updated = routable.find(project => project.slug === slug);
+  assert.ok(original && updated, `Cover points to an unknown or unavailable portfolio entry: ${slug}`);
+  assert.equal(cover, `/projects/${slug}/landing-cover-2026-12.webp`, `Unexpected cover path for ${slug}`);
+  assert.ok(!coverPaths.has(cover), `Reused cover path: ${cover}`);
+  coverPaths.add(cover);
+  const webp = readFileSync(new URL(`../public${cover}`, import.meta.url));
+  assert.ok(webp.length >= 20 && webp.toString('ascii', 0, 4) === 'RIFF'
+    && webp.toString('ascii', 8, 12) === 'WEBP'
+    && webp.readUInt32LE(4) === webp.length - 8, `Invalid WebP container for ${slug}`);
+  assert.equal(updated.imageSrc, cover);
+  assert.equal(updated.galleryImages.includes(cover), false);
+  assert.ok([original.imageSrc, ...original.galleryImages].every(image =>
+    updated.galleryImages.includes(image)), `Prior portfolio images missing for ${slug}`);
+}
+if (process.env.EXPECTED_LANDING_COVERS) {
+  assert.equal(coverPaths.size, Number(process.env.EXPECTED_LANDING_COVERS), 'Unexpected approved cover count');
 }
 
 const mapCrack = active.find(project => project.slug === 'map-crack')!;
