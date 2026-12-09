@@ -5,6 +5,8 @@
   <url><loc>https://dev2stage.vercel.app/ar/</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/showroom</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/showroom</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/dawr</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/dawr</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/badel-el-harf</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/badel-el-harf</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/emojie-crack</loc></url>
@@ -57,8 +59,6 @@
   <url><loc>https://dev2stage.vercel.app/ar/projects/stollen-constillation</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/cork-shot</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/cork-shot</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/wazin</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/wazin</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/old-market</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/old-market</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/workbench</loc></url>
@@ -101,8 +101,6 @@
   <url><loc>https://dev2stage.vercel.app/ar/projects/tajheez</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/mozakarti</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/mozakarti</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/bawaba</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/bawaba</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/social-party-games</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/social-party-games</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/madar</loc></url>
@@ -113,8 +111,6 @@
   <url><loc>https://dev2stage.vercel.app/ar/projects/agent-ledger</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/sahab-cloud-school</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/sahab-cloud-school</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/pr-masry</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/pr-masry</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/brainleague</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/brainleague</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/seyaq</loc></url>
@@ -123,8 +119,6 @@
   <url><loc>https://dev2stage.vercel.app/ar/projects/codebreaker</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/model-cost</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/model-cost</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/dalel-el-models</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/dalel-el-models</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/spygrid</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/spygrid</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/icona</loc></url>
@@ -147,8 +141,6 @@
   <url><loc>https://dev2stage.vercel.app/ar/projects/hadir-remote-work</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/athar-nonprofit</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/athar-nonprofit</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/studio-crm</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/studio-crm</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/mahfazzti</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/mahfazzti</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/al-dukkan</loc></url>
@@ -177,8 +169,6 @@
   <url><loc>https://dev2stage.vercel.app/ar/projects/tech-hub</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/loghz-el-hara</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/loghz-el-hara</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/waslreceipt</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/waslreceipt</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/turathna</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/turathna</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/medi-flow</loc></url>
@@ -233,8 +223,6 @@
   <url><loc>https://dev2stage.vercel.app/ar/projects/sahra</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/faker-el-efeh</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/faker-el-efeh</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/wanees</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/wanees</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/yalla-nel3ab</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/yalla-nel3ab</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/balance-bureau</loc></url>
@@ -331,42 +319,24 @@
   <url><loc>https://dev2stage.vercel.app/ar/projects/barah</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/nafas-taweel</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/nafas-taweel</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/dawak</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/dawak</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/mi3ad</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/mi3ad</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/minasat-nashr</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/minasat-nashr</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/audit-tool</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/audit-tool</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/repo-health</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/repo-health</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/daqiqalearn</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/daqiqalearn</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/arabic-auditor</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/arabic-auditor</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/build-brief</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/build-brief</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/trick-or-told</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/trick-or-told</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/min-2al-mashy</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/min-2al-mashy</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/tasweya</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/tasweya</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/siyula</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/siyula</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/qist</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/qist</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/qayd</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/qayd</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/etlaq</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/etlaq</loc></url>
+  <url><loc>https://dev2stage.vercel.app/en/projects/daleel</loc></url>
+  <url><loc>https://dev2stage.vercel.app/ar/projects/daleel</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/speedscholar</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/speedscholar</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/bombparty</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/bombparty</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/mofakker</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/mofakker</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/ahwagi</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/ahwagi</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/mawsimha</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/mawsimha</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/bayty</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/bayty</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/coffee-scene</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/coffee-scene</loc></url>
   <url><loc>https://dev2stage.vercel.app/en/projects/eldakheel</loc></url>
   <url><loc>https://dev2stage.vercel.app/ar/projects/eldakheel</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/release-room</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/release-room</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/devopsatlas</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/devopsatlas</loc></url>
-  <url><loc>https://dev2stage.vercel.app/en/projects/learn-by-fixing</loc></url>
-  <url><loc>https://dev2stage.vercel.app/ar/projects/learn-by-fixing</loc></url>
 </urlset>

@@ -99,6 +99,17 @@ export const PROJECT_CATEGORIES = [
     }
   },
   {
+    "id": "fintech",
+    "title": {
+      "en": "Fintech",
+      "ar": "التكنولوجيا المالية"
+    },
+    "description": {
+      "en": "Digital tools for managing money and financial workflows",
+      "ar": "أدوات رقمية لإدارة المال والعمليات المالية"
+    }
+  },
+  {
     "id": "finance",
     "title": {
       "en": "Money & expenses",

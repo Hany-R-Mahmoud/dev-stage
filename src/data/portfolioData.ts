@@ -355,8 +355,8 @@ export const PORTFOLIO_PROJECTS = [
     "id": "apexyard-badel-el-harf",
     "slug": "badel-el-harf",
     "title": {
-      "en": "Badel el-Harf",
-      "ar": "بدّل الحرف"
+      "en": "Harf Be Harf",
+      "ar": "حرف بحرف"
     },
     "description": {
       "en": "An Arabic word game where each move changes one letter. Play against the computer, pass the phone to a friend, or try the daily puzzle.",
@@ -378,12 +378,12 @@ export const PORTFOLIO_PROJECTS = [
       "ar": "المؤسس والمطور"
     },
     "year": "2026",
-    "liveUrl": "https://badel-el-harf.vercel.app/",
+    "liveUrl": "https://harf-b-harf.vercel.app/",
     "imageSrc": "/projects/badel-el-harf/cover.webp",
     "galleryImages": [],
     "contentMDX": {
-      "en": "# Badel el-Harf\n\nChange one letter to make a new Arabic word. Play solo, pass the phone, or solve the daily puzzle.",
-      "ar": "# بدّل الحرف\n\nغيّر حرف واحد علشان تكوّن كلمة عربية جديدة. العب ضد الكمبيوتر أو مع صاحبك أو جرّب تحدي اليوم."
+      "en": "# Harf Be Harf\n\nChange one letter to make a new Arabic word. Play solo, pass the phone, or solve the daily puzzle.",
+      "ar": "# حرف بحرف\n\nغيّر حرف واحد علشان تكوّن كلمة عربية جديدة. العب ضد الكمبيوتر أو مع صاحبك أو جرّب تحدي اليوم."
     },
     "isPublished": true,
     "featured": false,
@@ -397,7 +397,12 @@ export const PORTFOLIO_PROJECTS = [
     "stage": "published",
     "features": [],
     "issues": [],
-    "suggestions": []
+    "suggestions": [],
+    "repository": {
+      "github": "https://github.com/Hany-R-Mahmoud/harf-be-harf",
+      "branch": "main",
+      "sync": "github"
+    }
   },
   {
     "id": "apexyard-emojie-crack",

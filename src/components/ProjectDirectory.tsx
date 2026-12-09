@@ -155,7 +155,7 @@ export function ProjectDirectory({
           {visibleGroups.map(group => {
             const { id, title } = group.category;
             const open = openIds.has(id);
-            const full = fullIds.has(id);
+            const full = id === 'fintech' || fullIds.has(id);
             const panelId = `category-panel-${id}`;
             const total = group.projects.length;
             const thumbnails = group.projects.filter(hasRealProjectImage).slice(0, 3);
@@ -192,7 +192,7 @@ export function ProjectDirectory({
                           </li>
                         ))}
                       </ul>
-                      {total > previewSize && (
+                      {id !== 'fintech' && total > previewSize && (
                         <button type="button" onClick={() => onSectionsChange({
                           ...sections,
                           full: full ? sections.full.filter(fullId => fullId !== id) : [...sections.full, id],
