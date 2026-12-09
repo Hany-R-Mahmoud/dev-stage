@@ -6,7 +6,7 @@ export type MergedGroup = Readonly<{ destination: Project; donors: Project[] }>;
 export const hasRealProjectImage = (project: Project): boolean =>
   Boolean(project.imageSrc && !project.imageSrc.startsWith('data:image/svg+xml'));
 export const visibilityOf = (project: Project) => project.portfolioVisibility ?? 'listed';
-export const hasActiveDetails = (project: Project) => Boolean(project.isPublished && hasRealProjectImage(project) && (project.liveUrl || project.nativePreview) && project.primaryCategoryId);
+export const hasActiveDetails = (project: Project) => Boolean(project.isPublished && hasRealProjectImage(project) && (project.liveUrl || project.nativePreview || project.screenshotPreview) && project.primaryCategoryId);
 export const hasMergedDetails = (project: Project) => Boolean(project.isPublished && hasRealProjectImage(project) && project.mergedInto && project.primaryCategoryId);
 const slugCompare = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
 const ranking = (a: Project, b: Project) =>
@@ -28,7 +28,7 @@ export function validateProjectRecords(projects: readonly Project[]): void {
     if(p.showcasePriority !== undefined && (!Number.isSafeInteger(p.showcasePriority) || p.showcasePriority < 0)) throw new Error(`Invalid showcase priority: ${p.slug}`);
     if(p.liveUrl && !/^https:\/\/[^\s]+$/i.test(p.liveUrl)) throw new Error(`Invalid live URL: ${p.slug}`);
     if(p.repository?.github && !/^https:\/\/[^\s]+$/i.test(p.repository.github)) throw new Error(`Invalid repository URL: ${p.slug}`);
-    if(visibility === 'listed' && p.isPublished && hasRealProjectImage(p) && (p.liveUrl || p.mergedInto) && !p.primaryCategoryId) throw new Error(`Listed showcase project has no primary category: ${p.slug}`);
+    if(visibility === 'listed' && p.isPublished && hasRealProjectImage(p) && (p.liveUrl || p.nativePreview || p.screenshotPreview || p.mergedInto) && !p.primaryCategoryId) throw new Error(`Listed showcase project has no primary category: ${p.slug}`);
     const link=p.mergedInto;
     if(!link) continue;
     if(!link.projectSlug||link.projectSlug===p.slug) throw new Error(`Invalid self/missing merge destination: ${p.slug}`);

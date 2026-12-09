@@ -36,6 +36,7 @@ export interface Project {
   year: string;
   liveUrl?: string;
   nativePreview?: true;
+  screenshotPreview?: true;
   logoSrc?: string;
   imageSrc: string;
   galleryImages: string[];

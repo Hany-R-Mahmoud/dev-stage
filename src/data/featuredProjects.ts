@@ -1,6 +1,8 @@
 import type { Project } from '../types';
+import { FINTECH_PROJECTS } from './fintechProjects';
+import { INTERNAL_LANDING_COVER_SLUGS } from './internalLandingCovers';
 import landingCovers from './landingCovers.json';
-import { PORTFOLIO_PROJECTS } from './portfolioData';
+import { UPDATED_PORTFOLIO_PROJECTS } from './showroomUpdates';
 import { withShowcaseCopy } from './showcaseCopy';
 
 const dawak: Project = {
@@ -18,6 +20,7 @@ const dawak: Project = {
   role: { en: 'Founder & Builder', ar: 'المؤسس والمطور' },
   year: '2026',
   nativePreview: true,
+  portfolioVisibility: 'removed',
   imageSrc: '/projects/dawak/showroom-2026-12.webp',
   galleryImages: [],
   contentMDX: { en: '', ar: '' },
@@ -26,7 +29,11 @@ const dawak: Project = {
   tags: ['Android', 'Kotlin', 'Jetpack Compose'],
 };
 
-export const SHOWROOM_PROJECTS = [...PORTFOLIO_PROJECTS.map(withShowcaseCopy), dawak];
+const fintechProjects: Project[] = FINTECH_PROJECTS.map(project => project.liveUrl
+  ? project
+  : { ...project, portfolioVisibility: 'removed' });
+
+export const SHOWROOM_PROJECTS = [...UPDATED_PORTFOLIO_PROJECTS.map(withShowcaseCopy), dawak, ...fintechProjects];
 
 export const FEATURED_PROJECT_SLUGS = [
   'map-crack',
@@ -47,14 +54,24 @@ export const FEATURED_PROJECT_SLUGS = [
   'dev-hq',
   'al-rawi',
   'bikheer',
-  'dawak',
   'skills-agency',
   'masar-ci',
   'mohtaway',
   'badel-el-harf',
 ] as const;
 
+export const LANDING_PROJECT_SLUGS = [
+  FEATURED_PROJECT_SLUGS[0],
+  ...fintechProjects.filter(project => project.liveUrl).map(project => project.slug),
+  'trick-or-told',
+  ...FEATURED_PROJECT_SLUGS.slice(1),
+];
+
 const featuredSlugs = new Set<string>(FEATURED_PROJECT_SLUGS);
+const internalLandingCoverSlugs = new Set<string>(INTERNAL_LANDING_COVER_SLUGS);
+const refreshedCoverSlugs = new Set([
+  'yalla-nakol', 'tabeeb-flow', 'js2next', 'arabity', 'mahfazzti', 'badel-el-harf',
+]);
 const longLandingSlugs = new Set<string>([
   'yalla-nakol', 'new-etamini', 'yahya', 'minarets_of_cairo', 'js2next', 'wajba',
   'harness-atlas', 'al-dukkan', 'arabity', 'mahfazzti', 'qahwa',
@@ -72,13 +89,16 @@ export const LANDING_COVERS: Readonly<Record<string, string>> = landingCovers;
 
 export function withFeaturedScreenshots(projects: readonly Project[]): Project[] {
   return projects.map(project => {
-    const featuredImage = getExistingFeaturedCover(project.slug);
-    const imageSrc = Object.hasOwn(LANDING_COVERS, project.slug)
-      ? LANDING_COVERS[project.slug]
-      : featuredImage;
+    const { slug } = project;
+    const featuredImage = getExistingFeaturedCover(slug);
+    const refreshedCover = refreshedCoverSlugs.has(slug) ? `/projects/${slug}/showroom-2026-12-09.webp` : undefined;
+    const internalCover = internalLandingCoverSlugs.has(slug) ? `/projects/${slug}/internal-landing-2026-12-09.webp` : undefined;
+    const approvedCover = Object.hasOwn(LANDING_COVERS, slug) ? LANDING_COVERS[slug] : undefined;
+    const imageSrc = approvedCover ?? internalCover
+      ?? (slug === 'badel-el-harf' ? featuredImage : refreshedCover ?? featuredImage);
     if (!imageSrc) return project;
 
-    const galleryImages = [...new Set([featuredImage, project.imageSrc, ...project.galleryImages])]
+    const galleryImages = [...new Set([internalCover, refreshedCover, featuredImage, project.imageSrc, ...project.galleryImages])]
       .filter((image): image is string => Boolean(image && image !== imageSrc));
 
     return { ...project, imageSrc, galleryImages };

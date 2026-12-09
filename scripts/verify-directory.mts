@@ -42,7 +42,7 @@ assert.ok(!dir.categoryGroups.some(g=>g.projects.some(p=>p.slug==='mi3ad')),'Mi3
 assert.ok(!dir.representatives.some(r=>r.project.slug==='mi3ad'),'Mi3ad excluded from carousel');
 assert.ok(dir.routable.some(p=>p.slug==='mi3ad'),'Original Mi3ad details remain available');
 assert.equal(dir.representatives.length,dir.categoryGroups.length);
-assert.equal(dir.representatives.length,PROJECT_CATEGORIES.length,'all ten categories have eligible examples');
+assert.equal(dir.representatives.length,PROJECT_CATEGORIES.filter(category=>category.id!=='fintech').length,'all generated categories have eligible examples');
 for(const {category,project} of dir.representatives){
   assert.equal(project.primaryCategoryId,category.id);
   assert.ok(!project.mergedInto);

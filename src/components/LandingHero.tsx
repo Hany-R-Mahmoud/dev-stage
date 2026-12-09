@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import { FEATURED_PROJECT_SLUGS } from '../data/featuredProjects';
+import { LANDING_PROJECT_SLUGS } from '../data/featuredProjects';
 import { getShowcaseAction } from '../data/showcaseCopy';
 import type { Language, Project } from '../types';
 import type { CategoryGroup } from '../lib/projectDirectory';
@@ -25,7 +25,7 @@ export function LandingHero({ language, groups, projects, onNavigate, initialPro
   const isAr = language === 'ar';
   const showroom: ShowroomRoute = { page: 'showroom', language, category: null, query: '', about: false };
   const showroomHref = sitePath(showroom);
-  const items: WorksWheelItem[] = FEATURED_PROJECT_SLUGS.flatMap(slug => {
+  const items: WorksWheelItem[] = LANDING_PROJECT_SLUGS.flatMap(slug => {
     const project = projects.find(item => item.slug === slug);
     const group = groups.find(({ category }) => category.id === project?.primaryCategoryId);
     if (!project || !group) return [];
