@@ -1,5 +1,6 @@
 import React from 'react';
 import { getFullLandingScreenshot } from '../data/featuredProjects';
+import { getShowcaseAction } from '../data/showcaseCopy';
 import type { Language, Project } from '../types';
 import { ProjectLogo } from './ProjectLogo';
 import { VisitorCounter } from './VisitorCounter';
@@ -11,9 +12,10 @@ interface ProjectDetailPageProps {
   mergeDestination?: Project;
   language: Language;
   onBack: () => void;
+  fromFeatured?: boolean;
 }
 
-export function ProjectDetailPage({ project, mergeDestination, language, onBack }: ProjectDetailPageProps) {
+export function ProjectDetailPage({ project, mergeDestination, language, onBack, fromFeatured }: ProjectDetailPageProps) {
   const isAr = language === 'ar';
   const fullLandingScreenshot = getFullLandingScreenshot(project);
 
@@ -28,7 +30,9 @@ export function ProjectDetailPage({ project, mergeDestination, language, onBack 
         className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[#1A1A1A]/20 px-3 py-2 text-sm font-bold transition-colors hover:border-[#86651d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#86651d] dark:border-white/20 dark:focus-visible:outline-[#D4AF37]"
       >
         <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-        {isAr ? 'الرجوع للمعرض' : 'Back to the showroom'}
+        {fromFeatured
+          ? (isAr ? 'الرجوع للمشاريع المميزة' : 'Back to featured projects')
+          : (isAr ? 'الرجوع للمعرض' : 'Back to the showroom')}
       </button>
 
       <article className="mt-5 space-y-8 md:mt-8">
@@ -49,7 +53,7 @@ export function ProjectDetailPage({ project, mergeDestination, language, onBack 
               rel="noreferrer"
               className="inline-flex items-center border border-[#D4AF37] px-4 py-2 text-xs font-mono uppercase tracking-widest text-[#1A1A1A] dark:text-[#F4F2ED] hover:bg-[#D4AF37] hover:text-[#1A1A1A] transition-colors"
             >
-              {isAr ? 'زيارة المشروع' : 'Visit project'} ↗
+              {getShowcaseAction(project, language) ?? (isAr ? 'زيارة المشروع' : 'Visit project')} ↗
             </a>
           )}
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-mono uppercase tracking-widest text-[#6C6863] dark:text-[#A39E98]">

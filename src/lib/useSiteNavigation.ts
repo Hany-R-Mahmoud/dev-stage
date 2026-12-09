@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
-import { navigationEntry, navigationPosition, openCategory, readSiteRoute, sitePath, type NavigationEntry, type NavigationPosition, type ShowroomRoute, type ShowroomSections, type SiteRoute } from './showroomNavigation';
+import { navigationEntriesFor, navigationEntry, navigationPosition, openCategory, readSiteRoute, sitePath, type NavigationEntry, type NavigationPosition, type ShowroomRoute, type ShowroomSections, type SiteRoute } from './showroomNavigation';
 import type { Language } from '../types';
 
 function currentRoute() {
@@ -55,15 +55,11 @@ export function useSiteNavigation() {
   function go(next: SiteRoute, focusId?: string) {
     const href = sitePath(next);
     if (href === window.location.pathname + window.location.search + window.location.hash) return;
-    const saved: NavigationEntry = {
-      ...entry,
-      scroll: window.scrollY,
-      focusId: focusId || (document.activeElement instanceof HTMLElement ? document.activeElement.id : undefined),
-    };
+    const { saved, nextEntry } = navigationEntriesFor(
+      route, next, entry, window.scrollY,
+      focusId || (document.activeElement instanceof HTMLElement ? document.activeElement.id : undefined),
+    );
     window.history.replaceState({ devStage: saved }, '');
-    const nextEntry = navigationEntry(next);
-    nextEntry.fromShowroom = route.page === 'showroom' && !route.about &&
-      (next.page === 'project' || (next.page === 'showroom' && next.about));
     window.history.pushState({ devStage: nextEntry }, '', href);
     pending.current = navigationPosition(next, nextEntry, true);
     setEntry(nextEntry);
@@ -97,8 +93,8 @@ export function useSiteNavigation() {
     update({ ...route, language }, entry);
   }
 
-  function backToShowroom() {
-    if (entry.fromShowroom) {
+  function backToListing() {
+    if (entry.fromShowroom || entry.fromFeatured) {
       window.history.back();
     } else if (route.page === 'showroom' && route.about) {
       go({ ...route, about: false });
@@ -107,5 +103,5 @@ export function useSiteNavigation() {
     }
   }
 
-  return { route, sections: entry.sections, go, follow, updateShowroom, chooseCategory, switchLanguage, backToShowroom };
+  return { route, sections: entry.sections, featuredSlug: entry.featuredSlug, fromFeatured: entry.fromFeatured, go, follow, updateShowroom, chooseCategory, switchLanguage, backToListing };
 }

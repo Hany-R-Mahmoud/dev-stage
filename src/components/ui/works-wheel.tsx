@@ -1,5 +1,7 @@
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { flushSync } from 'react-dom';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight } from 'lucide-react';
+import { featuredCardId } from '../../lib/showroomNavigation';
 import type { Language } from '../../types';
 
 export type WorksWheelItem = {
@@ -29,7 +31,6 @@ const DRAG_UNITS = 420;
 const SETTLE = 140;
 const EASE = .12;
 const CULL = 1.6;
-const initialSelection = { index: 0, open: false };
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const radians = (degrees: number) => degrees * Math.PI / 180;
@@ -41,10 +42,11 @@ function place(ringDeg: number, drumDeg: number, ringR: number, drumR: number, b
     ` rotateX(${mix * drumDeg}deg) translateZ(${mix * drumR}px)`;
 }
 
-export function WorksWheel({ items, language, showroomHref, onNavigate }: {
+export function WorksWheel({ items, language, showroomHref, onNavigate, initialProjectSlug }: {
   items: WorksWheelItem[];
   language: Language;
   showroomHref: string;
+  initialProjectSlug?: string;
   onNavigate: (event: MouseEvent<HTMLAnchorElement>, href: string) => void;
 }) {
   const stage = useRef<HTMLDivElement>(null);
@@ -52,14 +54,20 @@ export function WorksWheel({ items, language, showroomHref, onNavigate }: {
   const label = useRef<HTMLHeadingElement>(null);
   const caption = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLAnchorElement | null)[]>([]);
-  const turn = useRef(0);
-  const target = useRef(0);
+  const indexButtons = useRef<(HTMLButtonElement | null)[]>([]);
+  const [selection, setSelection] = useState(() => {
+    const index = items.findIndex(item => item.id === initialProjectSlug);
+    return { index: Math.max(0, index), open: index >= 0 };
+  });
+  const initialPosition = selection.open ? selection.index + 1 : 0;
+  const turn = useRef(initialPosition);
+  const target = useRef(initialPosition);
   const start = useRef(0);
   const requestDraw = useRef<(() => void) | null>(null);
+  const drawNow = useRef<(() => void) | null>(null);
   const drag = useRef<{ x: number; y: number; from: number } | null>(null);
   const dragged = useRef(false);
-  const displayed = useRef(initialSelection);
-  const [selection, setSelection] = useState(initialSelection);
+  const displayed = useRef(selection);
   const isAr = language === 'ar';
   const direction = isAr ? -1 : 1;
   const count = items.length;
@@ -70,6 +78,15 @@ export function WorksWheel({ items, language, showroomHref, onNavigate }: {
     target.current = clamp(position, start.current, count);
     requestDraw.current?.();
   }, [count]);
+
+  useLayoutEffect(() => {
+    const focused = document.activeElement;
+    const selected = cards.current[selection.index];
+    // Scrolling or dragging while the keyboard link is focused must not hide that focus.
+    if (selected && focused !== selected && cards.current.some(card => card === focused)) {
+      selected.focus({ preventScroll: true });
+    }
+  }, [selection.index]);
 
   useEffect(() => {
     const scene = stage.current;
@@ -121,7 +138,7 @@ export function WorksWheel({ items, language, showroomHref, onNavigate }: {
       const mobile = window.matchMedia('(max-width: 700px)').matches;
       const firstPosition = mobile ? 1 : 0;
       if (start.current !== firstPosition) {
-        if (target.current <= 1) turn.current = target.current = firstPosition;
+        if (target.current <= 1 && !displayed.current.open) turn.current = target.current = firstPosition;
         start.current = firstPosition;
       }
       cardW = Math.min(height * CARD_H * CARD_RATIO, width * (mobile ? .67 : CARD_MAX_W));
@@ -157,6 +174,13 @@ export function WorksWheel({ items, language, showroomHref, onNavigate }: {
     }
 
     requestDraw.current = schedule;
+    drawNow.current = () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      // Commit the visual and keyboard selection in the same event, even before a rapid Enter.
+      turn.current = target.current;
+      draw();
+    };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(scene);
@@ -164,6 +188,7 @@ export function WorksWheel({ items, language, showroomHref, onNavigate }: {
     motion.addEventListener('change', schedule);
     return () => {
       requestDraw.current = null;
+      drawNow.current = null;
       window.cancelAnimationFrame(frame);
       window.clearTimeout(timer);
       observer.disconnect();
@@ -174,11 +199,22 @@ export function WorksWheel({ items, language, showroomHref, onNavigate }: {
 
   const step = (offset: number) => go(Math.round(target.current) + offset);
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.key === 'ArrowDown' || event.key === 'ArrowRight' || event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      step(event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : (event.key === 'ArrowRight' ? direction : -direction));
-    }
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !drawNow.current) return;
+    const cardIndex = cards.current.findIndex(card => card === event.target);
+    const buttonIndex = indexButtons.current.findIndex(button => button === event.target);
+    if (cardIndex < 0 && buttonIndex < 0) return;
+
+    const offset = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1
+      : event.key === 'ArrowRight' ? direction : event.key === 'ArrowLeft' ? -direction : 0;
+    if (!offset) return;
+    event.preventDefault();
+    const next = clamp((cardIndex >= 0 ? cardIndex : buttonIndex) + offset, 0, count - 1);
+    flushSync(() => {
+      target.current = next + 1;
+      drawNow.current?.();
+    });
+    if (buttonIndex >= 0) indexButtons.current[next]?.focus();
+    else cards.current[next]?.focus({ preventScroll: true });
   };
   const endDrag = () => {
     if (dragged.current) go(Math.round(target.current));
@@ -188,8 +224,8 @@ export function WorksWheel({ items, language, showroomHref, onNavigate }: {
 
   return (
     <div className="works-wheel" data-open={selection.open} onKeyDown={onKeyDown}>
-      <div ref={stage} className="works-wheel__stage" tabIndex={0}
-        aria-label={isAr ? 'عجلة المشاريع، استخدم السهمين أعلى وأسفل للتصفح' : 'Project wheel, use the up and down arrows to browse'}
+      <div ref={stage} className="works-wheel__stage" role="group"
+        aria-label={isAr ? 'عجلة المشاريع' : 'Project wheel'}
         onDragStart={event => event.preventDefault()}
         onPointerDown={event => {
           if (!event.isPrimary || event.button !== 0) return;
@@ -215,11 +251,12 @@ export function WorksWheel({ items, language, showroomHref, onNavigate }: {
         <div ref={wheel} className="works-wheel__deck">
           {items.map((item, index) => {
             const inactive = selection.open && Math.abs(index - selection.index) > 1;
-            return <a key={item.id} id={`wheel-project-${item.id}`}
+            return <a key={item.id} id={featuredCardId(item.id)}
               className="works-wheel__card" href={item.href} draggable={false}
               ref={node => { cards.current[index] = node; }}
               aria-label={isAr ? `تفاصيل ${item.title}` : `${item.title} details`}
-              aria-hidden={inactive || undefined} tabIndex={inactive ? -1 : undefined}
+              aria-describedby={index === selection.index ? 'works-wheel-keyboard-help' : undefined}
+              aria-hidden={inactive || undefined} tabIndex={index === selection.index ? 0 : -1}
               onClick={event => onNavigate(event, item.href)}>
               <span className="works-wheel__face">
                 <img src={item.imageSrc} alt={item.imageAlt} draggable={false}
@@ -253,7 +290,10 @@ export function WorksWheel({ items, language, showroomHref, onNavigate }: {
       <ol className="works-wheel__index" aria-label={isAr ? 'فهرس المشاريع' : 'Project index'}>
         {items.map((item, index) => (
           <li key={item.id}>
-            <button type="button" aria-current={selection.open && index === selection.index ? 'true' : undefined}
+            <button type="button" ref={node => { indexButtons.current[index] = node; }}
+              tabIndex={index === selection.index ? 0 : -1}
+              aria-describedby={index === selection.index ? 'works-wheel-keyboard-help' : undefined}
+              aria-current={selection.open && index === selection.index ? 'true' : undefined}
               onClick={() => go(index + 1)}><bdi>{item.title}</bdi></button>
           </li>
         ))}
@@ -268,6 +308,9 @@ export function WorksWheel({ items, language, showroomHref, onNavigate }: {
       <a id="enter-showroom" className="works-wheel__showroom" href={showroomHref} onClick={event => onNavigate(event, showroomHref)}>
         {isAr ? 'ادخل المعرض' : 'Enter the showroom'}<Forward size={16} aria-hidden="true" />
       </a>
+      <p id="works-wheel-keyboard-help" className="sr-only">
+        {isAr ? 'استخدم الأسهم للتنقل بين المشاريع.' : 'Use the arrow keys to browse projects.'}
+      </p>
       <p role="status" className="sr-only">{selection.open ? active?.title : ''}</p>
     </div>
   );

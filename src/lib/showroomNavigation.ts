@@ -9,6 +9,8 @@ export type NavigationEntry = {
   focusId?: string;
   beforeSearch?: number;
   fromShowroom?: boolean;
+  fromFeatured?: boolean;
+  featuredSlug?: string;
 };
 
 export type SiteRoute =
@@ -61,6 +63,23 @@ export function openCategory(sections: ShowroomSections, category: ProjectCatego
 
 export function navigationEntry(route: SiteRoute): NavigationEntry {
   return { sections: initialSections(route.page === 'showroom' ? route.category : null) };
+}
+
+export const featuredCardId = (slug: string) => `wheel-project-${slug}`;
+
+export function navigationEntriesFor(
+  route: SiteRoute, next: SiteRoute, entry: NavigationEntry, scroll: number, focusId?: string,
+) {
+  const featuredSlug = route.page === 'landing' && next.page === 'project' ? next.slug : undefined;
+  const saved: NavigationEntry = {
+    ...entry, scroll, focusId,
+    ...(featuredSlug ? { featuredSlug, focusId: featuredCardId(featuredSlug) } : {}),
+  };
+  const nextEntry = navigationEntry(next);
+  nextEntry.fromShowroom = route.page === 'showroom' && !route.about &&
+    (next.page === 'project' || (next.page === 'showroom' && next.about));
+  if (featuredSlug) nextEntry.fromFeatured = true;
+  return { saved, nextEntry };
 }
 
 export function navigationPosition(route: SiteRoute, entry: NavigationEntry, focusHeading: boolean): NavigationPosition {
