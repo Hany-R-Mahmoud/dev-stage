@@ -78,7 +78,8 @@ for (const [slug, cover] of Object.entries(LANDING_COVERS)) {
   const original = originalDirectory.routable.find(project => project.slug === slug);
   const updated = routable.find(project => project.slug === slug);
   assert.ok(original && updated, `Cover points to an unknown or unavailable portfolio entry: ${slug}`);
-  assert.equal(cover, `/projects/${slug}/landing-cover-2026-12.webp`, `Unexpected cover path for ${slug}`);
+  const coverFile = slug === 'landgrap' ? 'landing-cover-2026-12-10.webp' : 'landing-cover-2026-12.webp';
+  assert.equal(cover, `/projects/${slug}/${coverFile}`, `Unexpected cover path for ${slug}`);
   assert.ok(!coverPaths.has(cover), `Reused cover path: ${cover}`);
   coverPaths.add(cover);
   const webp = readFileSync(new URL(`../public${cover}`, import.meta.url));
