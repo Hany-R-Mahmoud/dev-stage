@@ -73,12 +73,13 @@ for (const slug of FEATURED_PROJECT_SLUGS) {
 const originalDirectory = getProjectDirectory(SHOWROOM_PROJECTS);
 assert.deepEqual(routable.map(project => project.slug), originalDirectory.routable.map(project => project.slug));
 
+const dec10CoverSlugs = new Set(["landgrap","fogofwar","codebreaker"]);
 const coverPaths = new Set<string>();
 for (const [slug, cover] of Object.entries(LANDING_COVERS)) {
   const original = originalDirectory.routable.find(project => project.slug === slug);
   const updated = routable.find(project => project.slug === slug);
   assert.ok(original && updated, `Cover points to an unknown or unavailable portfolio entry: ${slug}`);
-  const coverFile = slug === 'landgrap' ? 'landing-cover-2026-12-10.webp' : 'landing-cover-2026-12.webp';
+  const coverFile = dec10CoverSlugs.has(slug) ? 'landing-cover-2026-12-10.webp' : 'landing-cover-2026-12.webp';
   assert.equal(cover, `/projects/${slug}/${coverFile}`, `Unexpected cover path for ${slug}`);
   assert.ok(!coverPaths.has(cover), `Reused cover path: ${cover}`);
   coverPaths.add(cover);
