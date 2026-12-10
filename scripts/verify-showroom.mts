@@ -73,7 +73,7 @@ for (const slug of FEATURED_PROJECT_SLUGS) {
 const originalDirectory = getProjectDirectory(SHOWROOM_PROJECTS);
 assert.deepEqual(routable.map(project => project.slug), originalDirectory.routable.map(project => project.slug));
 
-const dec10CoverSlugs = new Set(["landgrap","fogofwar","codebreaker"]);
+const dec10CoverSlugs = new Set(["landgrap","fogofwar","codebreaker","tabeeb-flow"]);
 const coverPaths = new Set<string>();
 for (const [slug, cover] of Object.entries(LANDING_COVERS)) {
   const original = originalDirectory.routable.find(project => project.slug === slug);
