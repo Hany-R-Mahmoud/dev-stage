@@ -4890,8 +4890,8 @@
     "id": "apexyard-pantry-circle",
     "slug": "pantry-circle",
     "title": {
-      "en": "PantryCircle",
-      "ar": "نادي أساسيات الحي"
+      "en": "Talabna Sawa",
+      "ar": "طلبنا سوا"
     },
     "description": {
       "en": "Neighbourhood group buying for household staples.",
@@ -4921,7 +4921,7 @@
     "features": [],
     "issues": [],
     "suggestions": [],
-    "liveUrl": "https://pantry-circle-lime.vercel.app/",
+    "liveUrl": "https://talabna-sawa.vercel.app/",
     "imageSrc": "/projects/pantry-circle/publication.jpg",
     "stage": "published",
     "repository": {
@@ -4930,8 +4930,8 @@
       "sync": "github"
     },
     "contentMDX": {
-      "en": "# PantryCircle\n\nNeighbourhood group buying for household staples.",
-      "ar": "# نادي أساسيات الحي\n\nشراء جماعي للسلع الأساسية بين الجيران."
+      "en": "# Talabna Sawa\n\nGroup orders for neighbours. Compare the price after delivery, then track pickup and settlement.",
+      "ar": "# طلبنا سوا\n\nاطلبوا مع الجيران، قارنوا السعر بعد التوصيل، وتابعوا الاستلام والتسوية."
     }
   },
   {
@@ -7524,7 +7524,6 @@
     "features": [],
     "issues": [],
     "suggestions": [],
-    "liveUrl": "https://hissa-food.vercel.app/",
     "imageSrc": "/projects/hissa/publication.jpg",
     "stage": "published",
     "repository": {

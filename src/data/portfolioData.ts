@@ -8952,8 +8952,8 @@ export const PORTFOLIO_PROJECTS = [
     "id": "apexyard-pantry-circle",
     "slug": "pantry-circle",
     "title": {
-      "en": "PantryCircle",
-      "ar": "نادي أساسيات الحي"
+      "en": "Talabna Sawa",
+      "ar": "طلبنا سوا"
     },
     "description": {
       "en": "Neighbourhood group buying for household staples.",
@@ -8983,7 +8983,7 @@ export const PORTFOLIO_PROJECTS = [
     "features": [],
     "issues": [],
     "suggestions": [],
-    "liveUrl": "https://pantry-circle-lime.vercel.app/",
+    "liveUrl": "https://talabna-sawa.vercel.app/",
     "imageSrc": "/projects/pantry-circle/publication.jpg",
     "stage": "published",
     "repository": {
@@ -8992,8 +8992,8 @@ export const PORTFOLIO_PROJECTS = [
       "sync": "github"
     },
     "contentMDX": {
-      "en": "# PantryCircle\n\nNeighbourhood group buying for household staples.",
-      "ar": "# نادي أساسيات الحي\n\nشراء جماعي للسلع الأساسية بين الجيران."
+      "en": "# Talabna Sawa\n\nGroup orders for neighbours. Compare the price after delivery, then track pickup and settlement.",
+      "ar": "# طلبنا سوا\n\nاطلبوا مع الجيران، قارنوا السعر بعد التوصيل، وتابعوا الاستلام والتسوية."
     },
     "primaryCategoryId": "life",
     "portfolioVisibility": "listed"
@@ -11704,7 +11704,6 @@ export const PORTFOLIO_PROJECTS = [
     "features": [],
     "issues": [],
     "suggestions": [],
-    "liveUrl": "https://hissa-food.vercel.app/",
     "imageSrc": "/projects/hissa/publication.jpg",
     "stage": "published",
     "repository": {
@@ -11717,7 +11716,11 @@ export const PORTFOLIO_PROJECTS = [
       "ar": "# حصة\n\nدفتر لنادي شراء في الحي ينظّم الطلبات الجماعية ومراجعة التسويات."
     },
     "primaryCategoryId": "community",
-    "portfolioVisibility": "listed"
+    "portfolioVisibility": "listed",
+    "mergedInto": {
+      "projectSlug": "pantry-circle",
+      "mergedAt": "2026-12-10"
+    }
   },
   {
     "id": "apexyard-wodoh",
