@@ -684,7 +684,7 @@
   },
   "hissa": {
     "primaryCategoryId": "community",
-    "portfolioVisibility": "listed",
+    "portfolioVisibility": "removed",
     "mergedInto": { "projectSlug": "pantry-circle", "mergedAt": "2026-12-10" }
   },
   "wodoh": {

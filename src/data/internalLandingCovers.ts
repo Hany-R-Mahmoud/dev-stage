@@ -31,7 +31,6 @@ export const INTERNAL_LANDING_COVER_SLUGS = [
   'hadir-remote-work',
   'hibr',
   'hirafi',
-  'hissa',
   'hudoor',
   'icona',
   'itfaqna-tashteeba',

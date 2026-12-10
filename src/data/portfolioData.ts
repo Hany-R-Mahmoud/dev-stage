@@ -11716,7 +11716,7 @@ export const PORTFOLIO_PROJECTS = [
       "ar": "# حصة\n\nدفتر لنادي شراء في الحي ينظّم الطلبات الجماعية ومراجعة التسويات."
     },
     "primaryCategoryId": "community",
-    "portfolioVisibility": "listed",
+    "portfolioVisibility": "removed",
     "mergedInto": {
       "projectSlug": "pantry-circle",
       "mergedAt": "2026-12-10"

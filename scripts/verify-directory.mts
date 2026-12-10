@@ -10,12 +10,13 @@ const dir=getProjectDirectory(all);
 assert.equal(new Set(all.map(p=>p.slug)).size,all.length,'unique generated slugs');
 assert.equal(new Set(all.map(p=>p.id)).size,all.length,'unique generated IDs');
 assert.equal(dir.active.length,162,'active projects excluding Hissa');
-assert.equal(dir.merged.length,19,'listed donors including Hissa');
-assert.equal(dir.active.length+dir.merged.length,181,'unique public works');
-const hissa=dir.merged.find(project=>project.slug==='hissa');
+assert.equal(dir.merged.length,18,'listed donors excluding Hissa');
+assert.equal(dir.active.length+dir.merged.length,180,'unique public works');
+const hissa=dir.removed.find(project=>project.slug==='hissa');
 const talabna=dir.active.find(project=>project.slug==='pantry-circle');
 assert.equal(hissa?.mergedInto?.projectSlug,talabna?.slug);
 assert.ok(!hissa?.liveUrl,'Hissa has no standalone deployment link');
+assert.ok(!dir.routable.some(project=>project.slug==='hissa'),'Hissa has no public project route');
 assert.equal(talabna?.liveUrl,'https://talabna-sawa.vercel.app/');
 assert.ok(dir.categoryGroups.some(g=>g.category.id==='games'&&g.projects.some(p=>p.slug==='badel-el-harf')));
 for (const slug of ['mahfazti', 'nour-cancer-fellow']) {
