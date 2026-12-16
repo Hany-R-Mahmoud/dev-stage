@@ -69,6 +69,7 @@ const entries: FintechEntry[] = [
       en: 'Track specifications, approvals, production orders, and delivery for physical payment cards.',
       ar: 'متابعة مواصفات بطاقات الدفع والموافقات وأوامر الإنتاج والتسليم.',
     },
+    liveUrl: 'https://tasleem-fintech.vercel.app/',
   },
   {
     slug: 'haris',
@@ -77,6 +78,7 @@ const entries: FintechEntry[] = [
       en: 'Track fraud and scam alerts as cases, from the first alert to management reporting.',
       ar: 'متابعة بلاغات الاحتيال من أول تنبيه لحد إغلاق الحالة وإعداد تقارير الإدارة.',
     },
+    liveUrl: 'https://haris-fintech.vercel.app/',
   },
   {
     slug: 'radd',
@@ -85,6 +87,7 @@ const entries: FintechEntry[] = [
       en: 'Follow financial complaints from intake to response, with deadlines, evidence, and decisions in one place.',
       ar: 'متابعة الشكاوى المالية من الاستلام لحد الرد، مع حفظ المواعيد والأدلة والقرارات في مكان واحد.',
     },
+    liveUrl: 'https://radd-fintech.vercel.app/',
   },
 ];
 

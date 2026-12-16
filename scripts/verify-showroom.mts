@@ -17,6 +17,9 @@ const fintechSlugs = FINTECH_PROJECTS.filter(project => project.liveUrl).map(pro
 const fintech = categoryGroups.find(group => group.category.id === 'fintech');
 assert.deepEqual(fintech?.projects.map(project => project.slug).sort(), [...fintechSlugs].sort());
 assert.deepEqual(LANDING_PROJECT_SLUGS.slice(1, 1 + fintechSlugs.length), fintechSlugs);
+for (const slug of ['tasleem', 'haris', 'radd']) {
+  assert.ok(routable.some(project => project.slug === slug && project.liveUrl), `${slug} has a public project page with a demo link`);
+}
 assert.equal(new Set(LANDING_PROJECT_SLUGS).size, LANDING_PROJECT_SLUGS.length);
 assert.equal(new Set(INTERNAL_LANDING_COVER_SLUGS).size, INTERNAL_LANDING_COVER_SLUGS.length);
 for (const slug of INTERNAL_LANDING_COVER_SLUGS) {
@@ -44,7 +47,7 @@ for (const slug of [
   'mi3ad', 'minasat-nashr', 'audit-tool', 'repo-health', 'daqiqalearn',
   'arabic-auditor', 'build-brief', 'bombparty', 'mofakker', 'ahwagi',
   'mawsimha', 'bayty', 'coffee-scene', 'release-room', 'devopsatlas', 'learn-by-fixing',
-  'dawak', 'tasleem', 'haris', 'radd', 'studio-crm',
+  'dawak', 'studio-crm',
 ]) {
   assert.ok(removed.some(project => project.slug === slug), `${slug} is removed from the showroom`);
   assert.ok(!routable.some(project => project.slug === slug), `${slug} has no public project route`);
